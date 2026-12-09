@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffb34d" />
+    <title>Wort-Safari</title>
+    <!-- Home-Bildschirm: Name und Symbol, wenn das Spiel auf dem iPad über „Teilen → Zum Home-Bildschirm“ abgelegt wird. -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Wort-Safari" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Ende Home-Bildschirm -->
+    <link rel="stylesheet" href="style.css?v=53" />
+  </head>
+  <body>
+    <main class="game-shell">
+
+      <header>
+        <!-- Die Vorleserin: denkt nach (Gedankenblase), bevor sie spricht, und bewegt beim Sprechen den Mund. -->
+        <button id="narrator" class="narrator" type="button" aria-label="Reading friend, say hello">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="20" r="13" fill="#c9ccd3"/><circle cx="50" cy="18" r="8" fill="#d9dce2"/>
+            <circle cx="50" cy="56" r="34" fill="#c9ccd3"/>
+            <circle cx="50" cy="60" r="28" fill="#f6cfa8"/>
+            <path d="M22 52 Q30 30 50 32 Q70 30 78 52 Q66 40 50 41 Q34 40 22 52 Z" fill="#d9dce2"/>
+            <circle cx="36" cy="71" r="5" fill="#f4a0a0" opacity=".6"/><circle cx="64" cy="71" r="5" fill="#f4a0a0" opacity=".6"/>
+            <g class="eyes"><circle cx="39" cy="58" r="3" fill="#263238"/><circle cx="61" cy="58" r="3" fill="#263238"/></g>
+            <g fill="none" stroke="#8a6a4a" stroke-width="2"><circle cx="39" cy="58" r="8"/><circle cx="61" cy="58" r="8"/><path d="M47 58 H53"/></g>
+            <path class="smile" d="M41 73 Q50 80 59 73" fill="none" stroke="#a04a3a" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse class="mouth" cx="50" cy="75" rx="6" ry="4.5" fill="#a04a3a"/>
+          </svg>
+          <span class="thought" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <!-- Ein Klick auf den Stern öffnet die Statistik für die Eltern. -->
+        <button id="stats-button" class="score" type="button" aria-label="Stars collected, open word stats"><span aria-hidden="true">⭐</span> <strong id="score">0</strong></button>
+      </header>
+
+      <!-- Startseite: eine Kachel pro Spielart. Hinter dem Titel zeigt jede Kachel, was sie übt: 👂 Hören, 💬 Sprechen. Weitere Spiele kommen hier als weitere Kachel dazu. -->
+      <section id="home-card" class="menu-card" aria-label="Choose a game">
+        <h1>Which game?</h1>
+        <div class="menu-choices home-choices">
+          <button class="menu-choice" type="button" data-open="words" aria-label="Play First Words">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <defs><linearGradient id="words-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient></defs>
+              <rect width="160" height="120" fill="url(#words-sky)"/>
+              <rect y="98" width="160" height="22" fill="#9ed99a"/>
+              <path d="M74 12 H146 Q154 12 154 20 V64 Q154 72 146 72 H96 L80 88 L84 72 H74 Q66 72 66 64 V20 Q66 12 74 12Z" fill="#fff" stroke="#f68b33" stroke-width="3" stroke-linejoin="round"/>
+              <text x="110" y="58" font-size="38" text-anchor="middle">🍎</text>
+              <g fill="none" stroke="#3db7a3" stroke-width="3" stroke-linecap="round"><path d="M58 74 Q63 80 58 86"/><path d="M64 70 Q72 80 64 90"/></g>
+              <text x="34" y="106" font-size="50" text-anchor="middle">🧒</text>
+              <text x="22" y="30" font-size="18" text-anchor="middle">⭐</text>
+              <text x="140" y="96" font-size="14" text-anchor="middle">⭐</text>
+            </svg>
+            <span class="tile-label">First Words <span class="skills" title="Listening and Speaking" aria-label="Listening and Speaking"><span class="skill hear">👂</span><span class="skill talk">💬</span></span></span>
+          </button>
+          <button class="menu-choice" type="button" data-open="hunt" aria-label="Play Find It">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#bfe6fb"/>
+              <path d="M0 62 Q50 48 100 60 T160 56 V120 H0Z" fill="#8fd07a"/>
+              <path d="M0 84 Q60 74 120 86 T160 84 V120 H0Z" fill="#7cc96f"/>
+              <text x="20" y="54" font-size="26" text-anchor="middle">🌳</text>
+              <text x="132" y="24" font-size="16" text-anchor="middle">🪁</text>
+              <text x="60" y="26" font-size="14" text-anchor="middle">🎈</text>
+              <text x="30" y="104" font-size="18" text-anchor="middle">🚲</text>
+              <text x="140" y="104" font-size="14" text-anchor="middle">🪣</text>
+              <text x="118" y="76" font-size="16" text-anchor="middle">🐕</text>
+              <text x="58" y="84" font-size="14" text-anchor="middle">⚽</text>
+              <text x="140" y="70" font-size="16" text-anchor="middle">🛴</text>
+              <circle cx="84" cy="68" r="24" fill="rgba(255,255,255,.55)" stroke="#f68b33" stroke-width="6"/>
+              <path d="M101 85 L122 106" stroke="#f68b33" stroke-width="10" stroke-linecap="round"/>
+              <text x="84" y="76" font-size="24" text-anchor="middle">🛝</text>
+            </svg>
+            <span class="tile-label">Find It! <span class="skills" title="Listening" aria-label="Listening"><span class="skill hear">👂</span></span></span>
+          </button>
+          <button class="menu-choice" type="button" data-open="bubbles" aria-label="Play Bubbles">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#cdeefc"/>
+              <rect y="100" width="160" height="20" fill="#9ed99a"/>
+              <g fill="rgba(255,255,255,.45)" stroke="#fff" stroke-width="2.5">
+                <circle cx="40" cy="70" r="26"/><circle cx="104" cy="44" r="28"/><circle cx="138" cy="94" r="16"/><circle cx="70" cy="22" r="12"/><circle cx="20" cy="22" r="8"/>
+              </g>
+              <g fill="#fff" opacity=".9"><circle cx="30" cy="58" r="4"/><circle cx="93" cy="31" r="4.5"/><circle cx="133" cy="87" r="2.5"/></g>
+              <text x="40" y="80" font-size="26" text-anchor="middle">🐘</text>
+              <text x="104" y="55" font-size="28" text-anchor="middle">🍦</text>
+              <text x="138" y="100" font-size="14" text-anchor="middle">⚽</text>
+              <text x="118" y="112" font-size="16" text-anchor="middle" transform="rotate(-20 118 104)">👆</text>
+            </svg>
+            <span class="tile-label">Bubbles <span class="skills" title="Listening" aria-label="Listening"><span class="skill hear">👂</span></span></span>
+          </button>
+          <button class="menu-choice" type="button" data-open="missing" aria-label="Play What's Missing">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#fff1c9"/>
+              <rect width="160" height="14" fill="#c94640"/>
+              <path d="M0 14 H40 Q20 40 0 70 Z" fill="#e4574f"/><path d="M160 14 H120 Q140 40 160 70 Z" fill="#e4574f"/>
+              <g fill="#fff" stroke="#ffd66b" stroke-width="3"><rect x="14" y="44" width="40" height="40" rx="8"/><rect x="60" y="44" width="40" height="40" rx="8"/><rect x="106" y="44" width="40" height="40" rx="8"/></g>
+              <text x="34" y="73" font-size="24" text-anchor="middle">🍎</text>
+              <text x="80" y="74" font-size="26" text-anchor="middle" font-weight="bold" fill="#f68b33" font-family="sans-serif">?</text>
+              <text x="126" y="73" font-size="24" text-anchor="middle">🧀</text>
+              <text x="80" y="110" font-size="18" text-anchor="middle">🙈</text>
+            </svg>
+            <span class="tile-label">What's Missing? <span class="skills" title="Speaking" aria-label="Speaking"><span class="skill talk">💬</span></span></span>
+          </button>
+          <button class="menu-choice" type="button" data-open="pack" aria-label="Play Pack It">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#e3f7f2"/>
+              <rect y="96" width="160" height="24" fill="#f3d9b5"/>
+              <text x="86" y="108" font-size="56" text-anchor="middle">🧺</text>
+              <text x="76" y="64" font-size="18" text-anchor="middle">🍌</text>
+              <text x="98" y="66" font-size="16" text-anchor="middle">🍓</text>
+              <text x="30" y="40" font-size="26" text-anchor="middle">🍎</text>
+              <path d="M44 42 Q62 34 70 52" fill="none" stroke="#3db7a3" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <path d="M64 46 L71 54 L72 44" fill="none" stroke="#3db7a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="136" y="34" font-size="20" text-anchor="middle">🧸</text>
+            </svg>
+            <span class="tile-label">Pack It! <span class="skills" title="Listening" aria-label="Listening"><span class="skill hear">👂</span></span></span>
+          </button>
+          <button class="menu-choice" type="button" data-open="colors" aria-label="Play Sudoku">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#eef4ff"/>
+              <g transform="translate(32 12) scale(.8)">
+                <rect width="120" height="120" rx="7" fill="#263238"/><rect x="4" y="4" width="54" height="54" fill="#b9b2a3"/><rect x="62" y="4" width="54" height="54" fill="#b9b2a3"/><rect x="4" y="62" width="54" height="54" fill="#b9b2a3"/><rect x="62" y="62" width="54" height="54" fill="#b9b2a3"/>
+                <rect x="4" y="4" width="26" height="26" fill="#ffd23f"/><rect x="32" y="4" width="26" height="26" fill="#3d8be0"/><rect x="62" y="4" width="26" height="26" fill="#fff"/><rect x="90" y="4" width="26" height="26" fill="#4cbb5a"/><rect x="4" y="32" width="26" height="26" fill="#fff"/><rect x="32" y="32" width="26" height="26" fill="#4cbb5a"/><rect x="62" y="32" width="26" height="26" fill="#ffd23f"/><rect x="90" y="32" width="26" height="26" fill="#fff"/><rect x="4" y="62" width="26" height="26" fill="#3d8be0"/><rect x="32" y="62" width="26" height="26" fill="#fff"/><rect x="62" y="62" width="26" height="26" fill="#4cbb5a"/><rect x="90" y="62" width="26" height="26" fill="#ffd23f"/><rect x="4" y="90" width="26" height="26" fill="#4cbb5a"/><rect x="32" y="90" width="26" height="26" fill="#ffd23f"/><rect x="62" y="90" width="26" height="26" fill="#fff"/><rect x="90" y="90" width="26" height="26" fill="#e4574f"/>
+              </g>
+              <text x="140" y="110" font-size="18" text-anchor="middle">✨</text>
+            </svg>
+            <span class="tile-label">Sudoku <span class="skills" title="Thinking" aria-label="Thinking"><span class="skill think">🧩</span></span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Find It!: Szenenwahl. Szenen ohne gelernte Wörter sind grau (Klasse locked). -->
+      <section id="scene-card" class="menu-card hidden" aria-label="Choose a place">
+        <button id="scene-back-button" class="back" type="button" aria-label="Back to all games">←</button>
+        <h1>Find It!</h1>
+        <div class="menu-choices scene-choices">
+          <button class="menu-choice" type="button" data-scene="park" aria-label="Find It in the park">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#bfe6fb"/>
+              <path d="M0 62 Q50 48 100 60 T160 56 V120 H0Z" fill="#8fd07a"/>
+              <path d="M0 84 Q60 74 120 86 T160 84 V120 H0Z" fill="#7cc96f"/>
+              <text x="20" y="54" font-size="26" text-anchor="middle">🌳</text>
+              <text x="132" y="24" font-size="16" text-anchor="middle">🪁</text>
+              <text x="60" y="26" font-size="14" text-anchor="middle">🎈</text>
+              <text x="30" y="104" font-size="18" text-anchor="middle">🚲</text>
+              <text x="140" y="104" font-size="14" text-anchor="middle">🪣</text>
+              <text x="118" y="76" font-size="16" text-anchor="middle">🐕</text>
+              <text x="58" y="84" font-size="14" text-anchor="middle">⚽</text>
+              <text x="140" y="70" font-size="16" text-anchor="middle">🛴</text>
+              <circle cx="84" cy="68" r="24" fill="rgba(255,255,255,.55)" stroke="#f68b33" stroke-width="6"/>
+              <path d="M101 85 L122 106" stroke="#f68b33" stroke-width="10" stroke-linecap="round"/>
+              <text x="84" y="76" font-size="24" text-anchor="middle">🛝</text>
+            </svg>
+            Park
+          </button>
+          <button class="menu-choice" type="button" data-scene="beach" aria-label="Find It: Beach">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+            <defs><linearGradient id="beachtile-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9fd6"/><stop offset="1" stop-color="#7fd6e8"/></linearGradient></defs>
+            <rect width="160" height="120" fill="#bfe6fb"/>
+            <circle cx="140" cy="18" r="11" fill="#ffd66b"/>
+            <rect y="40" width="160" height="50" fill="url(#beachtile-sea)"/>
+            <ellipse cx="34" cy="52" rx="22" ry="5" fill="#f3d58b"/>
+            <path d="M0 84 Q50 70 100 78 T160 66 V120 H0Z" fill="#f6dfa6"/>
+            <path d="M0 84 Q50 70 100 78 T160 66" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
+            <text x="34" y="50" font-size="20" text-anchor="middle">🌴</text>
+            <text x="104" y="60" font-size="18" text-anchor="middle">⛵</text>
+            <text x="66" y="70" font-size="12" text-anchor="middle">🐬</text>
+            <text x="20" y="110" font-size="22" text-anchor="middle">⛱️</text>
+            <text x="142" y="106" font-size="14" text-anchor="middle">🪣</text>
+            <text x="122" y="88" font-size="12" text-anchor="middle">🐚</text>
+            <circle cx="80" cy="90" r="22" fill="rgba(255,255,255,.55)" stroke="#f68b33" stroke-width="6"/>
+            <path d="M96 106 L114 122" stroke="#f68b33" stroke-width="10" stroke-linecap="round"/>
+            <text x="80" y="98" font-size="22" text-anchor="middle">🦀</text>
+            </svg>
+            Beach
+          </button>
+          <button class="menu-choice" type="button" data-scene="zoo" aria-label="Find It: Zoo">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+            <rect width="160" height="120" fill="#bfe6fb"/>
+            <path d="M0 50 Q60 40 110 48 T160 46 V120 H0Z" fill="#a6dc8f"/>
+            <path d="M0 92 Q60 84 120 94 T160 92 V108 Q100 112 60 104 T0 108Z" fill="#f3e2b8"/>
+            <rect x="6" y="34" width="7" height="50" fill="#c58a4f"/><rect x="41" y="34" width="7" height="50" fill="#c58a4f"/>
+            <path d="M2 40 Q27 18 52 40 V46 Q27 26 2 46Z" fill="#3db7a3"/>
+            <text x="27" y="38" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">ZOO</text>
+            <rect x="56" y="44" width="100" height="36" rx="4" fill="#eed98f"/>
+            <rect x="56" y="76" width="100" height="5" fill="#c9bfae"/>
+            <text x="140" y="20" font-size="16" text-anchor="middle">☀️</text>
+            <text x="68" y="72" font-size="22" text-anchor="middle">🦒</text>
+            <text x="146" y="62" font-size="15" text-anchor="middle">🦓</text>
+            <text x="22" y="116" font-size="16" text-anchor="middle">🐧</text>
+            <text x="66" y="116" font-size="16" text-anchor="middle">🦩</text>
+            <circle cx="104" cy="66" r="22" fill="rgba(255,255,255,.55)" stroke="#f68b33" stroke-width="6"/>
+            <path d="M119 82 L138 102" stroke="#f68b33" stroke-width="10" stroke-linecap="round"/>
+            <text x="104" y="74" font-size="22" text-anchor="middle">🦁</text>
+            </svg>
+            Zoo
+          </button>
+          <button class="menu-choice" type="button" data-scene="home" aria-label="Find It: House">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+            <rect width="160" height="120" fill="#bfe6fb"/>
+            <rect y="100" width="160" height="20" fill="#8fd07a"/>
+            <polygon points="22,46 80,12 138,46" fill="#e4574f"/>
+            <polygon points="34,44 80,20 126,44" fill="#f3dcb6"/>
+            <rect x="28" y="44" width="104" height="58" fill="#b9875a"/>
+            <rect x="32" y="48" width="46" height="24" fill="#dbeffd"/><rect x="82" y="48" width="46" height="24" fill="#fde2ea"/>
+            <rect x="32" y="76" width="46" height="23" fill="#fff1c2"/><rect x="82" y="76" width="46" height="23" fill="#e2f5dc"/>
+            <ellipse cx="105" cy="70" rx="20" ry="3" fill="#f6c453"/>
+            <text x="80" y="40" font-size="10" text-anchor="middle">🎩</text>
+            <text x="55" y="69" font-size="16" text-anchor="middle">🛏️</text>
+            <text x="96" y="69" font-size="12" text-anchor="middle">🧸</text>
+            <text x="114" y="69" font-size="10" text-anchor="middle">🫖</text>
+            <text x="55" y="97" font-size="12" text-anchor="middle">🪑</text>
+            <text x="105" y="97" font-size="12" text-anchor="middle">🍕</text>
+            <text x="14" y="104" font-size="18" text-anchor="middle">🌳</text>
+            <text x="148" y="106" font-size="12" text-anchor="middle">🐕</text>
+            <text x="140" y="22" font-size="16" text-anchor="middle">☀️</text>
+            </svg>
+            House
+          </button>
+          <button class="menu-choice" type="button" data-scene="street" aria-label="Find It: Town">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+            <defs>
+            <pattern id="streettile-awning-red" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#fff"/><rect width="4" height="6" fill="#e4574f"/></pattern>
+            <pattern id="streettile-awning-pink" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#fff"/><rect width="4" height="6" fill="#f26d8f"/></pattern>
+            <pattern id="streettile-awning-green" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#fff"/><rect width="4" height="6" fill="#3db7a3"/></pattern>
+            </defs>
+            <rect width="160" height="120" fill="#bfe6fb"/>
+            <rect x="4" y="18" width="54" height="60" fill="#fdf1d6" stroke="#b9875a" stroke-width="1.5"/>
+            <rect x="58" y="10" width="54" height="68" fill="#f4c9a8" stroke="#b9875a" stroke-width="1.5"/>
+            <rect x="112" y="22" width="44" height="56" fill="#fde2ea" stroke="#b9875a" stroke-width="1.5"/>
+            <rect x="2" y="38" width="58" height="8" fill="url(#streettile-awning-green)"/>
+            <rect x="56" y="38" width="58" height="8" fill="url(#streettile-awning-red)"/>
+            <rect x="110" y="38" width="48" height="8" fill="url(#streettile-awning-pink)"/>
+            <rect y="78" width="160" height="16" fill="#dcd8d0"/>
+            <rect y="94" width="160" height="26" fill="#6b6f76"/>
+            <path d="M0 108 H160" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+            <text x="20" y="72" font-size="16" text-anchor="middle">🍎</text>
+            <text x="132" y="70" font-size="16" text-anchor="middle">🍦</text>
+            <text x="22" y="92" font-size="18" text-anchor="middle">🛒</text>
+            <text x="140" y="92" font-size="16" text-anchor="middle">🛍️</text>
+            <text x="120" y="116" font-size="20" text-anchor="middle">🚌</text>
+            <circle cx="82" cy="62" r="24" fill="rgba(255,255,255,.55)" stroke="#f68b33" stroke-width="6"/>
+            <path d="M99 79 L120 100" stroke="#f68b33" stroke-width="10" stroke-linecap="round"/>
+            <text x="82" y="70" font-size="24" text-anchor="middle">🍕</text>
+            </svg>
+            Town
+          </button>
+          <button class="menu-choice" type="button" data-scene="winter" aria-label="Find It: North Pole">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+            <defs><linearGradient id="wintertile-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101d47"/><stop offset="1" stop-color="#4f72ad"/></linearGradient></defs>
+            <rect width="160" height="120" fill="url(#wintertile-sky)"/>
+            <path d="M-4 34 Q40 12 80 28 T164 24" fill="none" stroke="#6fe3b0" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+            <path d="M0 70 L30 50 L52 64 L84 44 L116 66 L140 54 L160 62 V80 H0Z" fill="#b9cfe8"/>
+            <path d="M0 74 Q60 64 110 72 T160 70 V120 H0Z" fill="#edf4fb"/>
+            <path d="M104 72 H160 V96 Q130 90 112 92 Q100 86 104 72Z" fill="#2b5f92"/>
+            <ellipse cx="134" cy="88" rx="16" ry="4" fill="#e4f1fa"/>
+            <path d="M26 104 Q26 78 46 78 Q66 78 66 104Z" fill="#fff" stroke="#9cc8e3" stroke-width="2"/>
+            <path d="M40 104 V96 Q40 90 46 90 Q52 90 52 96 V104Z" fill="#2c4a63"/>
+            <g fill="#fff"><circle cx="20" cy="20" r="1.5"/><circle cx="58" cy="44" r="1.5"/><circle cx="96" cy="16" r="1.5"/><circle cx="120" cy="40" r="1.5"/><circle cx="146" cy="12" r="1.5"/><circle cx="12" cy="56" r="1.5"/><circle cx="90" cy="100" r="1.5"/><circle cx="150" cy="108" r="1.5"/></g>
+            <text x="134" y="28" font-size="16" text-anchor="middle">🌙</text>
+            <text x="134" y="86" font-size="18" text-anchor="middle">🐻‍❄️</text>
+            <text x="88" y="92" font-size="26" text-anchor="middle">🎅</text>
+            <text x="116" y="114" font-size="16" text-anchor="middle">🦌</text>
+            <text x="14" y="114" font-size="14" text-anchor="middle">⛄</text>
+            <text x="60" y="30" font-size="14" text-anchor="middle">❄️</text>
+            </svg>
+            North Pole
+          </button>
+        </div>
+      </section>
+
+      <!-- First Words: Themen, in denen einzelne Wörter gehört und nachgesprochen werden. -->
+      <section id="menu-card" class="menu-card hidden" aria-label="Choose a topic">
+        <button id="back-button" class="back" type="button" aria-label="Back to all games">←</button>
+        <h1 id="menu-title">First Words</h1>
+        <div class="menu-choices">
+          <button class="menu-choice" type="button" data-theme="safari" aria-label="Play Safari">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <defs><linearGradient id="jungle-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f0de"/><stop offset="1" stop-color="#9ed99a"/></linearGradient></defs>
+              <rect width="160" height="120" fill="url(#jungle-sky)"/>
+              <circle cx="132" cy="22" r="13" fill="#ffd66b"/>
+              <path d="M0 78 Q40 58 80 74 T160 66 V120 H0Z" fill="#6cbf68"/>
+              <path d="M118 120 Q122 80 132 52" stroke="#9a6a3c" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <g fill="#2f9e57"><ellipse cx="118" cy="50" rx="20" ry="6" transform="rotate(-20 118 50)"/><ellipse cx="146" cy="48" rx="20" ry="6" transform="rotate(25 146 48)"/><ellipse cx="128" cy="40" rx="18" ry="5" transform="rotate(-70 128 40)"/><ellipse cx="140" cy="40" rx="18" ry="5" transform="rotate(60 140 40)"/></g>
+              <path d="M22 0 Q30 22 24 44" stroke="#3a8f4c" stroke-width="2.5" fill="none"/>
+              <path d="M52 0 Q46 14 50 26" stroke="#3a8f4c" stroke-width="2.5" fill="none"/>
+              <g fill="#3fae5f"><ellipse cx="27" cy="16" rx="5" ry="2.5" transform="rotate(30 27 16)"/><ellipse cx="48" cy="14" rx="5" ry="2.5" transform="rotate(-30 48 14)"/></g>
+              <text x="24" y="62" font-size="24" text-anchor="middle">🐒</text>
+              <text x="70" y="104" font-size="44" text-anchor="middle">🐘</text>
+              <text x="104" y="34" font-size="18" text-anchor="middle">🦜</text>
+              <g fill="#2a8a4b"><path d="M0 120 Q8 88 30 96 Q20 106 22 120Z"/><path d="M160 120 Q150 92 128 100 Q140 108 138 120Z"/></g>
+            </svg>
+            Safari
+          </button>
+          <button class="menu-choice" type="button" data-theme="restaurant" aria-label="Play Restaurant">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <defs><pattern id="checks" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect width="5" height="5" fill="#e4574f"/><rect x="5" y="5" width="5" height="5" fill="#e4574f"/></pattern></defs>
+              <rect width="160" height="120" fill="#ffe6bd"/>
+              <rect y="78" width="160" height="42" fill="#c9844b"/>
+              <rect x="96" y="18" width="48" height="40" rx="3" fill="#a9dcf2" stroke="#fff" stroke-width="4"/>
+              <path d="M120 18 V58 M96 38 H144" stroke="#fff" stroke-width="3"/>
+              <path d="M92 18 H148 L144 8 H96Z" fill="#e4574f"/>
+              <path d="M104 8 L102 18 M116 8 L116 18 M128 8 L130 18 M140 8 L144 18" stroke="#fff" stroke-width="4"/>
+              <path d="M50 0 V16" stroke="#6b4a2f" stroke-width="2"/>
+              <path d="M38 26 Q50 10 62 26Z" fill="#f4a63a"/>
+              <circle cx="50" cy="28" r="3.5" fill="#fff4c2"/>
+              <text x="24" y="86" font-size="36" text-anchor="middle">🧑‍🍳</text>
+              <path d="M44 84 H136 L142 104 H38Z" fill="url(#checks)" stroke="#c9453e" stroke-width="1.5"/>
+              <rect x="46" y="104" width="6" height="16" fill="#8a5a33"/>
+              <rect x="128" y="104" width="6" height="16" fill="#8a5a33"/>
+              <text x="72" y="90" font-size="22" text-anchor="middle">🍕</text>
+              <text x="108" y="90" font-size="22" text-anchor="middle">🍽️</text>
+            </svg>
+            Restaurant
+          </button>
+          <button class="menu-choice" type="button" data-theme="playground" aria-label="Play Playground">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#bfe6fb"/>
+              <circle cx="22" cy="22" r="12" fill="#ffd66b"/>
+              <g fill="#fff"><ellipse cx="70" cy="20" rx="16" ry="7"/><ellipse cx="82" cy="16" rx="11" ry="7"/></g>
+              <rect y="84" width="160" height="36" fill="#7cc96f"/>
+              <ellipse cx="128" cy="104" rx="28" ry="9" fill="#f3d58b"/>
+              <path d="M18 98 L34 42 L66 42 L82 98" fill="none" stroke="#3db7a3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M44 44 V78 M56 44 V78" stroke="#8a6a4a" stroke-width="2"/>
+              <rect x="40" y="76" width="20" height="6" rx="2" fill="#f68b33"/>
+              <path d="M96 98 V46 M112 98 V46" stroke="#e4574f" stroke-width="4"/>
+              <path d="M96 56 H112 M96 68 H112 M96 80 H112" stroke="#e4574f" stroke-width="3"/>
+              <path d="M112 48 Q132 60 150 96" stroke="#f4b93a" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <text x="132" y="44" font-size="20" text-anchor="middle">🪁</text>
+              <text x="126" y="110" font-size="14" text-anchor="middle">🪣</text>
+              <text x="88" y="112" font-size="16" text-anchor="middle">⚽</text>
+            </svg>
+            Playground
+          </button>
+          <button class="menu-choice" type="button" data-theme="shop" aria-label="Play Shop">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#e9f6ff"/>
+              <rect x="12" y="30" width="136" height="74" fill="#fff7e6" stroke="#b9875a" stroke-width="2"/>
+              <path d="M8 30 H152 L146 14 H14Z" fill="#3db7a3"/>
+              <path d="M30 14 L26 30 M50 14 L48 30 M70 14 L70 30 M90 14 L90 30 M110 14 L112 30 M130 14 L134 30" stroke="#fff" stroke-width="7"/>
+              <path d="M20 54 H140 M20 78 H140" stroke="#b9875a" stroke-width="3"/>
+              <text x="36" y="51" font-size="18" text-anchor="middle">🍎</text>
+              <text x="62" y="51" font-size="18" text-anchor="middle">🍌</text>
+              <text x="88" y="51" font-size="18" text-anchor="middle">🥛</text>
+              <text x="114" y="51" font-size="18" text-anchor="middle">🍞</text>
+              <text x="40" y="75" font-size="18" text-anchor="middle">🥚</text>
+              <text x="66" y="75" font-size="18" text-anchor="middle">🧀</text>
+              <text x="122" y="75" font-size="18" text-anchor="middle">🧺</text>
+              <rect y="104" width="160" height="16" fill="#cfd8dc"/>
+              <text x="92" y="114" font-size="38" text-anchor="middle">🛒</text>
+            </svg>
+            Shop
+          </button>
+          <button class="menu-choice" type="button" data-theme="teaparty" aria-label="Play Tea Party">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#ffd9e6"/><circle cx="6" cy="6" r="2" fill="#fff"/></pattern></defs>
+              <rect width="160" height="120" fill="url(#dots)"/>
+              <path d="M10 0 Q30 14 50 4 Q70 14 90 4 Q110 14 130 4 Q150 14 160 6 V0Z" fill="#f48fb1"/>
+              <g fill="#ffd66b"><circle cx="30" cy="10" r="3"/><circle cx="70" cy="10" r="3"/><circle cx="110" cy="10" r="3"/><circle cx="150" cy="10" r="3"/></g>
+              <rect y="96" width="160" height="24" fill="#b5713a"/>
+              <path d="M22 70 H138 L146 98 H14Z" fill="#fff" stroke="#f48fb1" stroke-width="2"/>
+              <path d="M14 98 Q24 92 34 98 Q44 92 54 98 Q64 92 74 98 Q84 92 94 98 Q104 92 114 98 Q124 92 134 98 Q140 94 146 98" fill="none" stroke="#f48fb1" stroke-width="2"/>
+              <text x="28" y="72" font-size="34" text-anchor="middle">🧸</text>
+              <text x="132" y="72" font-size="30" text-anchor="middle">🐰</text>
+              <text x="80" y="76" font-size="34" text-anchor="middle">🫖</text>
+              <text x="52" y="86" font-size="16" text-anchor="middle">🧁</text>
+              <text x="108" y="86" font-size="16" text-anchor="middle">☕</text>
+              <text x="80" y="36" font-size="16" text-anchor="middle">🎀</text>
+            </svg>
+            Tea Party
+          </button>
+          <button class="menu-choice" type="button" data-theme="zoo" aria-label="Play Zoo">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#cdeefc"/>
+              <circle cx="136" cy="20" r="11" fill="#ffd66b"/>
+              <rect y="80" width="160" height="40" fill="#8fd07a"/>
+              <ellipse cx="124" cy="104" rx="30" ry="9" fill="#6cc3e8"/>
+              <path d="M8 20 H70" stroke="#8a5a33" stroke-width="4"/>
+              <rect x="14" y="10" width="50" height="16" rx="4" fill="#3db7a3"/>
+              <text x="39" y="23" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">ZOO</text>
+              <text x="40" y="84" font-size="56" text-anchor="middle">🦒</text>
+              <text x="92" y="92" font-size="34" text-anchor="middle">🦁</text>
+              <text x="128" y="74" font-size="24" text-anchor="middle">🧑‍🌾</text>
+              <text x="120" y="108" font-size="18" text-anchor="middle">🐧</text>
+              <g stroke="#b9875a" stroke-width="3"><path d="M0 100 H84 M0 110 H84"/><path d="M6 94 V120 M30 94 V120 M54 94 V120 M78 94 V120"/></g>
+              <text x="66" y="118" font-size="18" text-anchor="middle">🐐</text>
+            </svg>
+            Zoo
+          </button>
+          <button class="menu-choice" type="button" data-theme="northpole" aria-label="Play North Pole">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <defs><linearGradient id="polar-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a8a"/><stop offset="1" stop-color="#9ad3f0"/></linearGradient></defs>
+              <rect width="160" height="120" fill="url(#polar-sky)"/>
+              <path d="M0 30 Q40 14 80 30 T160 26" fill="none" stroke="#7df2c2" stroke-width="6" opacity=".55"/>
+              <path d="M0 86 Q40 74 80 84 T160 80 V120 H0 Z" fill="#fff"/>
+              <path d="M78 98 Q78 62 106 62 Q134 62 134 98 Z" fill="#fff" stroke="#9cc8e3" stroke-width="2"/>
+              <g stroke="#9cc8e3" stroke-width="1.5"><path d="M80 88 H132 M86 76 H126"/></g>
+              <path d="M98 98 V88 Q98 80 106 80 Q114 80 114 88 V98 Z" fill="#2c4a63"/>
+              <rect x="22" y="40" width="5" height="60" fill="#fff" stroke="#e4574f" stroke-width="1"/>
+              <g fill="#e4574f"><rect x="22" y="44" width="5" height="6"/><rect x="22" y="58" width="5" height="6"/><rect x="22" y="72" width="5" height="6"/><rect x="22" y="86" width="5" height="6"/></g>
+              <circle cx="24.5" cy="38" r="4" fill="#ffd66b"/>
+              <text x="54" y="108" font-size="34" text-anchor="middle">🐻‍❄️</text>
+              <text x="146" y="110" font-size="16" text-anchor="middle">🦭</text>
+              <g fill="#fff" font-size="10"><text x="46" y="20">❄</text><text x="140" y="46">❄</text><text x="64" y="54">❄</text></g>
+            </svg>
+            North Pole
+          </button>
+          <button class="menu-choice" type="button" data-theme="southsea" aria-label="Play South Sea">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#bdeefc"/>
+              <circle cx="132" cy="22" r="13" fill="#ffd66b"/>
+              <rect y="70" width="160" height="50" fill="#2bb5c9"/>
+              <path d="M0 76 Q10 70 20 76 T40 76 T60 76 T80 76 T100 76 T120 76 T140 76 T160 76" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+              <ellipse cx="60" cy="96" rx="56" ry="16" fill="#f5d99a"/>
+              <path d="M58 94 Q54 64 66 36" fill="none" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#3fa34d"><path d="M66 36 Q46 26 32 40 Q48 32 66 36 Z"/><path d="M66 36 Q86 24 100 38 Q84 30 66 36 Z"/><path d="M66 36 Q58 16 42 16 Q58 22 66 36 Z"/><path d="M66 36 Q78 16 94 18 Q78 24 66 36 Z"/></g>
+              <circle cx="63" cy="40" r="3.5" fill="#7a4b28"/><circle cx="69" cy="41" r="3.5" fill="#7a4b28"/>
+              <text x="36" y="62" font-size="26" text-anchor="middle">🦜</text>
+              <text x="106" y="56" font-size="22" text-anchor="middle" transform="translate(212 0) scale(-1 1)">🦜</text>
+              <text x="24" y="104" font-size="14" text-anchor="middle">🐚</text>
+              <text x="84" y="106" font-size="16" text-anchor="middle">🦀</text>
+              <text x="136" y="104" font-size="20" text-anchor="middle">🐢</text>
+            </svg>
+            South Sea
+          </button>
+          <button class="menu-choice" type="button" data-theme="house" aria-label="Play House">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#d9f2e0"/>
+              <rect y="108" width="160" height="12" fill="#8fd07a"/>
+              <polygon points="80,6 10,42 150,42" fill="#e4574f"/>
+              <rect x="18" y="42" width="124" height="68" fill="#fff7e6" stroke="#b9875a" stroke-width="2"/>
+              <rect x="18" y="74" width="124" height="4" fill="#b9875a"/>
+              <rect x="80" y="42" width="3" height="32" fill="#b9875a"/>
+              <rect x="22" y="70" width="56" height="4" fill="#bfe6fb"/>
+              <text x="44" y="70" font-size="22" text-anchor="middle">🛏️</text>
+              <rect x="88" y="48" width="18" height="14" fill="#a9dcf2" stroke="#fff" stroke-width="2"/>
+              <rect x="118" y="48" width="16" height="24" rx="1" fill="#c58a4f"/><path d="M126 48 V72" stroke="#99602f" stroke-width="1.5"/>
+              <rect x="18" y="104" width="124" height="6" fill="#e4574f" opacity=".6"/>
+              <text x="54" y="104" font-size="24" text-anchor="middle">🛋️</text>
+              <path d="M98 82 H112 L116 92 H94 Z" fill="#f68b33"/><rect x="104" y="92" width="2.5" height="12" fill="#8a6a4a"/><rect x="98" y="102" width="14" height="3" fill="#8a6a4a"/>
+              <rect x="122" y="84" width="14" height="20" fill="#8a5a33"/><circle cx="133" cy="95" r="1.4" fill="#ffd66b"/>
+              <text x="26" y="96" font-size="14" text-anchor="middle">🪴</text>
+            </svg>
+            House
+          </button>
+          <button class="menu-choice" type="button" data-theme="icecream" aria-label="Play Ice Cream Shop">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#fde7ef"/>
+              <rect y="96" width="160" height="24" fill="#f3d9b5"/>
+              <path d="M10 34 H150 V48 H10 Z" fill="#fff"/>
+              <g fill="#f26d8f"><path d="M10 34 H24 V48 Q17 54 10 48 Z"/><path d="M38 34 H52 V48 Q45 54 38 48 Z"/><path d="M66 34 H80 V48 Q73 54 66 48 Z"/><path d="M94 34 H108 V48 Q101 54 94 48 Z"/><path d="M122 34 H136 V48 Q129 54 122 48 Z"/></g>
+              <rect x="20" y="10" width="120" height="20" rx="6" fill="#3db7a3"/>
+              <text x="80" y="25" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">GELATO</text>
+              <rect x="14" y="66" width="132" height="32" rx="4" fill="#bfe6fb" stroke="#fff" stroke-width="3"/>
+              <g><ellipse cx="34" cy="74" rx="12" ry="5" fill="#fff3e0"/><ellipse cx="62" cy="74" rx="12" ry="5" fill="#f7a8bd"/><ellipse cx="90" cy="74" rx="12" ry="5" fill="#8a5a33"/><ellipse cx="118" cy="74" rx="12" ry="5" fill="#fff07a"/></g>
+              <text x="40" y="64" font-size="24" text-anchor="middle">🍦</text>
+              <text x="122" y="64" font-size="22" text-anchor="middle">🍨</text>
+              <text x="80" y="116" font-size="18" text-anchor="middle">🍒</text>
+              <text x="26" y="116" font-size="16" text-anchor="middle">🍓</text>
+              <text x="136" y="116" font-size="16" text-anchor="middle">🥶</text>
+            </svg>
+            Ice Cream
+          </button>
+        </div>
+      </section>
+
+      <section id="game-card" class="game-card hidden" aria-live="polite">
+        <div class="game-head">
+          <button id="game-back-button" class="back" type="button" aria-label="Back to topics">←</button>
+          <div class="progress"><div id="progress-fill"></div></div>
+          <button id="skip-button" class="back skip" type="button" aria-label="Skip to speaking">⏭</button>
+        </div>
+        <p id="round-label" class="round-label">Runde 1 von 8</p>
+        <div id="celebration" class="celebration" aria-hidden="true"></div>
+        <div id="picture" class="picture" aria-label="Bild zum Wort">🐘</div>
+        <button id="listen-button" class="listen" type="button" aria-label="Englisches Wort anhören">🔊</button>
+        <p class="question" aria-hidden="true">👂 &nbsp; 👉 &nbsp; 🖼️</p>
+        <div id="answers" class="answers"></div>
+        <button id="speak-button" class="speak hidden" type="button" aria-label="Wort selbst sagen">🎙️</button>
+        <p id="feedback" class="feedback" role="status" aria-hidden="true"></p>
+      </section>
+
+      <!-- Find It!: Wimmelbild links, acht Lautsprecher rechts. Wird von app.js gefuellt. -->
+      <section id="hunt-card" class="game-card hunt-card hidden" aria-live="polite">
+        <div class="hunt-head">
+          <button id="hunt-back-button" class="back" type="button" aria-label="Back to all games">←</button>
+          <h1 class="hunt-title">Find It!</h1>
+          <div class="score hunt-score" aria-label="Sterne gesammelt"><span aria-hidden="true">⭐</span> <strong id="hunt-score">0</strong></div>
+        </div>
+        <div id="hunt-celebration" class="celebration" aria-hidden="true"></div>
+        <div class="hunt-layout">
+          <div id="hunt-scene" class="hunt-scene"></div>
+          <div id="hunt-speakers" class="hunt-speakers"></div>
+        </div>
+      </section>
+
+      <!-- Bubbles, What's Missing? und Pack It!: eine gemeinsame Karte, app.js fuellt die Buehne. -->
+      <section id="play-card" class="game-card play-card hidden" aria-live="polite">
+        <div class="hunt-head">
+          <button id="play-back-button" class="back" type="button" aria-label="Back to all games">←</button>
+          <h1 id="play-title" class="hunt-title">Bubbles</h1>
+          <button id="play-listen" class="listen play-listen" type="button" aria-label="Noch einmal hören">🔊</button>
+        </div>
+        <div class="progress"><div id="play-progress"></div></div>
+        <div id="play-celebration" class="celebration" aria-hidden="true"></div>
+        <div id="play-stage" class="play-stage"></div>
+        <button id="play-speak" class="speak hidden" type="button" aria-label="Wort selbst sagen">🎙️</button>
+        <p id="play-feedback" class="feedback" role="status" aria-hidden="true"></p>
+      </section>
+
+      <!-- Sudoku: Farben-Sudoku 4x4. Erst die Schwierigkeit waehlen; die Mini-Gitter fuellt app.js. -->
+      <section id="colors-level-card" class="menu-card hidden" aria-label="Choose how hard">
+        <button id="colors-level-back-button" class="back" type="button" aria-label="Back to all games">←</button>
+        <h1>Sudoku</h1>
+        <div class="menu-choices level-choices">
+          <button class="menu-choice" type="button" data-level="easy" aria-label="Easy"><svg class="scene mini-grid" viewBox="0 0 120 120" aria-hidden="true"></svg>Easy <span class="level-dots" aria-hidden="true">●○○</span></button>
+          <button class="menu-choice" type="button" data-level="medium" aria-label="Medium"><svg class="scene mini-grid" viewBox="0 0 120 120" aria-hidden="true"></svg>Medium <span class="level-dots" aria-hidden="true">●●○</span></button>
+          <button class="menu-choice" type="button" data-level="hard" aria-label="Hard"><svg class="scene mini-grid" viewBox="0 0 120 120" aria-hidden="true"></svg>Hard <span class="level-dots" aria-hidden="true">●●●</span></button>
+        </div>
+      </section>
+
+      <!-- Sudoku: Farben oben greifen und wie bei Pack It! in ein leeres Feld ziehen. Jede Farbe einmal pro Reihe, Spalte und Viererblock. -->
+      <section id="colors-card" class="game-card colors-card hidden" aria-live="polite">
+        <div class="hunt-head">
+          <button id="colors-back-button" class="back" type="button" aria-label="Back to levels">←</button>
+          <h1 class="hunt-title">Sudoku <span id="colors-dots" class="level-dots" aria-hidden="true"></span></h1>
+          <button id="colors-new" class="listen play-listen" type="button" aria-label="New puzzle">↻</button>
+        </div>
+        <div id="colors-celebration" class="celebration" aria-hidden="true"></div>
+        <div id="colors-palette" class="colors-palette" role="group" aria-label="Colors"></div>
+        <div id="colors-grid" class="colors-grid"></div>
+      </section>
+
+      <!-- Statistik für die Eltern: welche Wörter beim Hören und Sprechen schon klappen. -->
+      <section id="stats-card" class="menu-card stats-card hidden" aria-label="Word stats">
+        <button id="stats-back-button" class="back" type="button" aria-label="Back to all games">←</button>
+        <h1>Word Stats</h1>
+        <div class="stats-tabs" role="group" aria-label="What to show">
+          <button type="button" data-skill="hear" class="active">👂 Listening</button>
+          <button type="button" data-skill="speak">🎙️ Speaking</button>
+          <button type="button" data-skill="memory">🧠 Memory</button>
+        </div>
+        <div class="stats-tools">
+          <select id="stats-theme" aria-label="Topic"></select>
+          <span id="stats-legend" class="stats-legend"><i class="g"></i> first try <i class="h"></i> with help <i class="n"></i> not yet</span>
+        </div>
+        <p id="stats-help" class="stats-help"></p>
+        <div id="stats-list" class="stats-list"></div>
+        <p id="stats-untried" class="stats-help"></p>
+        <button id="stats-reset" class="stats-reset" type="button">Clear results</button>
+      </section>
+
+      <section id="finish-card" class="finish-card hidden" aria-live="polite">
+        <div class="finish-emoji">🏵️</div>
+        <h2 aria-hidden="true">⭐ ⭐ ⭐</h2>
+        <p id="finish-text" aria-hidden="true"></p>
+        <div class="finish-buttons">
+          <button id="again-button" class="again" type="button" aria-label="Noch einmal spielen">↻</button>
+          <button id="menu-button" class="again menu-button" type="button" aria-label="Back to menu">🏠</button>
+        </div>
+      </section>
+
+      <footer>Mit Liebe lernen · Sprich die Wörter ruhig laut nach!</footer>
+    </main>
+    <script src="app.js?v=53"></script>
+  </body>
+</html>

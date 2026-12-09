@@ -1,0 +1,266 @@
+:root {
+  --ink: #263238;
+  --orange: #f68b33;
+  --yellow: #ffd66b;
+  --teal: #3db7a3;
+  --cream: #fff9eb;
+  --pink: #f48ca9;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+  background: linear-gradient(145deg, #ffcf70, #ff9b62 48%, #7bcdbf);
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+.game-shell { width: min(100%, 660px); }
+.setup-guide { margin-bottom: 14px; padding: 10px 14px; border-radius: 14px; background: var(--cream); font-size: .95rem; line-height: 1.45; }
+.setup-guide summary { cursor: pointer; font-weight: bold; }
+.setup-guide p { margin: 10px 0 0; }
+.setup-guide a { color: #176355; }
+.setup-guide pre { margin: 8px 0; padding: 8px; overflow-x: auto; border-radius: 6px; background: #f1e4c7; }
+@media (display-mode: standalone) { .setup-guide { display: none; } }
+header { display: flex; justify-content: space-between; align-items: center; color: #fff; padding: 0 8px 14px; }
+/* Vorleserin oben links: ruhig (idle), denkt nach (thinking) oder spricht (speaking). */
+.narrator { position: relative; width: 84px; height: 84px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(1px 3px rgba(80,50,25,.18)); }
+.narrator svg { width: 100%; height: 100%; display: block; }
+.narrator .mouth { display: none; transform-box: fill-box; transform-origin: center; }
+.narrator .eyes { transition: transform .25s; }
+.narrator.speaking .smile { display: none; }
+.narrator.speaking .mouth { display: inline; animation: talk .32s ease-in-out infinite alternate; }
+.narrator.thinking .eyes { transform: translate(2px, -2px); }
+.narrator .thought { position: absolute; left: 76px; top: -4px; display: flex; gap: 4px; padding: 7px 10px; border-radius: 18px; background: #fff; box-shadow: 0 3px 0 rgba(100,50,20,.12); opacity: 0; transform: scale(.6); transform-origin: left bottom; transition: opacity .2s, transform .2s; pointer-events: none; }
+.narrator .thought::before, .narrator .thought::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+.narrator .thought::before { left: -6px; bottom: -4px; width: 9px; height: 9px; }
+.narrator .thought::after { left: -12px; bottom: -10px; width: 5px; height: 5px; }
+.narrator .thought span { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: think 1s ease-in-out infinite; }
+.narrator .thought span:nth-child(2) { animation-delay: .15s; }
+.narrator .thought span:nth-child(3) { animation-delay: .3s; }
+.narrator.thinking .thought { opacity: 1; transform: none; }
+@keyframes talk { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
+@keyframes think { 50% { transform: translateY(-4px); opacity: .5; } }
+.score { min-width: 75px; padding: 10px 13px; background: rgba(255,255,255,.92); color: var(--orange); border-radius: 22px; font-size: 1.25rem; text-align: center; box-shadow: 0 4px 0 rgba(100,50,20,.12); }
+.game-card, .finish-card, .menu-card { position: relative; overflow: hidden; text-align: center; background: var(--cream); border: 5px solid #fff; border-radius: 30px; padding: 25px clamp(17px, 5vw, 42px) 30px; box-shadow: 0 12px 0 rgba(91, 55, 37, .16); }
+/* First Words: Zurueck-Pfeil links neben dem Fortschrittsbalken. */
+.game-head { display: flex; align-items: center; gap: 14px; }
+.game-head .back { position: static; flex: none; }
+.back.skip { background: var(--orange); box-shadow: 0 4px 0 #c85f22; font-size: 1.3rem; }
+.back.skip:active { box-shadow: 0 1px 0 #c85f22; }
+.game-head .progress { flex: 1; }
+.progress { height: 12px; overflow: hidden; background: #f1e4c7; border-radius: 10px; }
+#progress-fill { height: 100%; width: 12.5%; background: linear-gradient(90deg, var(--teal), #7dd8bf); border-radius: inherit; transition: width .35s ease; }
+.round-label { display: none; }
+.picture { font-size: clamp(7rem, 28vw, 11rem); line-height: 1.15; filter: drop-shadow(0 7px 4px rgba(120,80,20,.16)); animation: bob 2.8s ease-in-out infinite; }
+.listen, .again, .speak { border: 0; border-radius: 50%; color: #fff; background: var(--teal); width: 72px; height: 72px; font: inherit; font-size: 2rem; font-weight: bold; cursor: pointer; box-shadow: 0 5px 0 #248b7b; transition: transform .12s, box-shadow .12s; }
+.listen:active, .again:active { transform: translateY(3px); box-shadow: 0 1px 0 #248b7b; }
+.question { margin: 22px 0 12px; font-size: 1.7rem; font-weight: bold; }
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.answer { aspect-ratio: 1; border: 3px solid #ffd66b; border-radius: 18px; color: var(--ink); background: #fff; padding: 6px; font: inherit; font-size: clamp(3.5rem, 13vw, 6rem); cursor: pointer; box-shadow: 0 4px 0 #f1c352; transition: transform .14s, background .14s; }
+/* Hover nur mit Maus: auf iPad und Handy bliebe die zuletzt angetippte Stelle sonst hellgelb. */
+@media (hover: hover) { .answer:hover { transform: translateY(-2px); background: #fff9d9; } }
+.answer:disabled { cursor: default; }
+.answer.correct { color: #fff; background: var(--teal); border-color: var(--teal); box-shadow: 0 4px 0 #258c7c; }
+.answer.wrong { background: #ffdbe2; border-color: var(--pink); box-shadow: 0 4px 0 #d76f8d; }
+.speak { margin-top: 22px; background: var(--orange); box-shadow: 0 5px 0 #c85f22; }
+.speak.listening { animation: pulse .75s infinite alternate; }
+.speak.invite { animation: invite 1s ease-in-out infinite; }
+@keyframes invite { 50% { transform: scale(1.12); box-shadow: 0 5px 0 #c85f22, 0 0 0 10px rgba(246,139,51,.25); } }
+.feedback { min-height: 28px; margin: 16px 0 0; font-size: 1.15rem; font-weight: bold; color: #197260; }
+.celebration { position: absolute; pointer-events: none; inset: 0; }
+.celebration.active::after { content: "✦  ✿  ★  ✦  ✿  ★"; position: absolute; left: -8%; top: 27%; width: 116%; color: var(--orange); font-size: 2.2rem; letter-spacing: 22px; animation: sparkle .8s ease-out both; }
+.finish-card { padding-block: 55px; }
+.finish-emoji { font-size: 6rem; }
+.finish-card h2 { font-size: clamp(1.6rem, 7vw, 2.35rem); margin: 10px 0; color: var(--orange); }
+.finish-card p { font-size: 1.2rem; }
+.again { background: var(--orange); box-shadow: 0 4px 0 #c85f22; margin-top: 10px; }
+.menu-card h1 { margin: 0 0 22px; padding: 0 52px; font-size: clamp(1.6rem, 7vw, 2.2rem); color: var(--orange); }
+/* Passt sich an weitere Themen an: so viele Spalten wie Platz ist, mindestens 180px breit. */
+.menu-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.menu-choice { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 10px 12px; border: 3px solid var(--yellow); border-radius: 24px; color: var(--ink); background: #fff; font: inherit; font-size: 1.35rem; font-weight: bold; cursor: pointer; box-shadow: 0 5px 0 #f1c352; transition: transform .14s, background .14s; }
+.menu-choice .scene { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 16px; }
+@media (hover: hover) { .menu-choice:hover { transform: translateY(-2px); background: #fff9d9; } }
+.menu-choice:active { transform: translateY(3px); box-shadow: 0 1px 0 #f1c352; }
+/* Startseite: drei Spiele pro Reihe, dafuer so breit wie die Themenwahl. */
+.game-shell:has(#home-card:not(.hidden)) { width: min(100%, 740px); }
+.home-choices { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#home-card .menu-choice { font-size: 1.15rem; }
+@media (max-width: 520px) { .home-choices { grid-template-columns: repeat(2, 1fr); } }
+/* First Words: Die Themenwahl ist breiter als die anderen Karten und zeigt vier Themen nebeneinander
+   in hoechstens drei Reihen, damit alle Themen ohne Scrollen auf den Bildschirm passen. Auf schmalen
+   Bildschirmen weniger Spalten, damit Bilder und Namen gross genug bleiben. */
+.game-shell:has(#menu-card:not(.hidden)) { width: min(100%, 740px); }
+#menu-card .menu-choices { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+#menu-card .menu-choice { font-size: 1.1rem; padding: 8px 8px 10px; }
+@media (max-width: 760px) { #menu-card .menu-choices { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { #menu-card .menu-choices { grid-template-columns: repeat(2, 1fr); } }
+.back { position: absolute; top: 16px; left: 16px; width: 48px; height: 48px; border: 0; border-radius: 50%; color: #fff; background: var(--teal); font: inherit; font-size: 1.6rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 0 #248b7b; }
+.back:active { transform: translateY(3px); box-shadow: 0 1px 0 #248b7b; }
+.finish-buttons { display: flex; justify-content: center; gap: 18px; }
+.menu-button { background: var(--teal); box-shadow: 0 4px 0 #248b7b; }
+footer { padding: 16px; color: rgba(255,255,255,.9); text-align: center; font-size: .9rem; font-weight: bold; }
+#browser-voice { display: block; margin-top: 6px; font-weight: normal; opacity: .9; }
+.hidden { display: none; }
+/* Find It! (Wimmelbild) */
+.game-shell.wide { width: min(100%, 1600px); }
+/* Beim Suchen zaehlt jeder Platz: Anleitung und Fusszeile ausblenden. */
+.game-shell.wide .setup-guide, .game-shell.wide footer, .game-shell.wide > header .score { display: none; }
+/* Im Wimmelbild bleibt nur die Vorleserin sichtbar, klein unten links. */
+.game-shell.wide > header { position: fixed; left: 10px; bottom: 10px; z-index: 5; padding: 0; }
+.game-shell.wide .narrator { width: 64px; height: 64px; }
+.game-shell.wide .narrator .thought { left: 58px; }
+body:has(.game-shell.wide) { padding: 10px; }
+.hunt-card { padding: 12px 16px 16px; }
+/* Zurueck, Titel und Sterne in einer schmalen Zeile, damit das Bild moeglichst hoch sein kann. */
+.hunt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.hunt-head .back { position: static; flex: none; }
+.hunt-title { margin: 0; font-size: clamp(1.4rem, 5vw, 1.9rem); color: var(--orange); }
+.hunt-score { min-width: 64px; padding: 7px 11px; font-size: 1.1rem; background: #fff; }
+.hunt-layout { display: grid; grid-template-columns: auto 190px; justify-content: center; gap: 16px; align-items: start; }
+/* So gross wie moeglich, aber nie hoeher als das Fenster (Bild ist 800 x 560). */
+.hunt-scene { width: min(calc(100vw - 270px), calc((100vh - 120px) * 800 / 560)); min-width: 280px; }
+.hunt-scene svg { display: block; width: 100%; height: auto; border-radius: 20px; border: 3px solid #fff; box-shadow: 0 4px 0 rgba(91, 55, 37, .12); user-select: none; }
+.hunt-item, .hunt-extra { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.hunt-item .hit { fill: transparent; }
+.hunt-item.hop { animation: hop .7s ease-out; }
+.hunt-item.wrong, .hunt-extra.wrong { animation: shake .5s; }
+.hunt-speakers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.hunt-speaker { aspect-ratio: 1; display: grid; place-items: center; padding: 4px; border: 3px solid var(--yellow); border-radius: 18px; background: #fff; font: inherit; font-size: 2.2rem; cursor: pointer; box-shadow: 0 4px 0 #f1c352; transition: transform .14s, background .14s; }
+@media (hover: hover) { .hunt-speaker:hover { transform: translateY(-2px); background: #fff9d9; } }
+.hunt-speaker.active { border-color: var(--teal); background: #e3f7f2; box-shadow: 0 4px 0 #248b7b; animation: glow 1s infinite alternate; }
+.hunt-speaker.found { font-size: 3rem; border-color: var(--teal); }
+.hunt-speakers.nudge .hunt-speaker:not(.found) { animation: shake .5s; }
+.hunt-speaker svg { vertical-align: middle; }
+@media (max-width: 720px) {
+  .hunt-layout { grid-template-columns: 1fr; }
+  .hunt-scene { width: 100%; min-width: 0; }
+  .hunt-speakers { grid-template-columns: repeat(4, 1fr); }
+  .hunt-speaker { font-size: 1.8rem; }
+  .hunt-speaker.found { font-size: 2.4rem; }
+}
+@keyframes bob { 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes sparkle { from { transform: scale(.5) rotate(-8deg); opacity: 0; } 55% { opacity: 1; } to { transform: scale(1.18) rotate(8deg); opacity: 0; } }
+@keyframes shake { 20%, 60% { transform: translateX(-5px) rotate(-4deg); } 40%, 80% { transform: translateX(5px) rotate(4deg); } }
+@keyframes glow { to { transform: scale(1.06); } }
+@keyframes hop { 30% { transform: translateY(-10px) scale(1.5); } 60% { transform: translateY(0) scale(1.2); } }
+@keyframes pulse { to { transform: scale(1.14); filter: brightness(1.15); } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+.picture svg, .answer svg { vertical-align: middle; }
+/* Bubbles, What's Missing? und Pack It! */
+.play-card { padding: 14px 18px 18px; }
+.play-listen { flex: none; width: 52px; height: 52px; font-size: 1.5rem; box-shadow: 0 4px 0 #248b7b; }
+#play-progress { height: 100%; width: 12.5%; background: linear-gradient(90deg, var(--teal), #7dd8bf); border-radius: inherit; transition: width .35s ease; }
+.play-stage { position: relative; margin-top: 14px; }
+.pic { display: inline-block; line-height: 1; }
+.pic svg { vertical-align: middle; }
+.pic.wrong { animation: shake .5s; }
+/* Seifenblasen steigen von unten nach oben und fangen unten wieder an. */
+.play-card[data-game="bubbles"] .play-stage { height: clamp(300px, calc(100vh - 330px), 520px); overflow: hidden; border-radius: 22px; background: linear-gradient(#cdeefc, #e9f8ff 70%, #c9ecbf); }
+.bubble { position: absolute; top: 100%; width: clamp(96px, 21vw, 136px); aspect-ratio: 1; padding: 0; border: 3px solid rgba(255,255,255,.95); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,.35) 22%, rgba(190,230,255,.35) 60%, rgba(255,190,240,.4)); box-shadow: inset -6px -8px 14px rgba(120,170,255,.25); font-size: clamp(3rem, 10vw, 4.4rem); cursor: pointer; animation: rise linear infinite; transition: transform .3s, opacity .3s; }
+.bubble .pic { animation: sway 2.6s ease-in-out infinite alternate; }
+.bubble.pop { transform: scale(1.5); opacity: 0; }
+.bubble.hint { border-color: var(--teal); box-shadow: 0 0 0 6px rgba(61,183,163,.45); }
+@keyframes rise { from { top: 100%; } to { top: -42%; } }
+@keyframes sway { from { transform: translateX(-10px) rotate(-6deg); } to { transform: translateX(10px) rotate(6deg); } }
+/* What's Missing?: drei Bilder, darueber ein Vorhang. */
+.missing-box { position: relative; padding: 10px; }
+.missing-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.missing-slot { aspect-ratio: 1; display: grid; place-items: center; border: 4px solid var(--yellow); border-radius: 22px; background: #fff; font: inherit; font-size: clamp(3.5rem, 14vw, 6.5rem); color: var(--orange); cursor: pointer; box-shadow: 0 4px 0 #f1c352; transition: transform .25s, border-color .25s; }
+.missing-slot.lit { transform: scale(1.08); border-color: var(--teal); box-shadow: 0 4px 0 #248b7b; }
+.missing-slot.empty { border-style: dashed; background: #fff9eb; }
+.missing-slot.hop { animation: hop .7s ease-out; }
+.curtain { position: absolute; inset: 0; border-radius: 22px; background: repeating-linear-gradient(90deg, #e4574f 0 26px, #c94640 26px 52px); transform: scaleY(0); transform-origin: top; transition: transform .6s ease-in-out; }
+.missing-box.closed .curtain { transform: scaleY(1); }
+.missing-choices { margin-top: 16px; }
+/* Pack It!: Bilder oben, Korb unten. */
+.pack-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pack-item { aspect-ratio: 1; display: grid; place-items: center; border: 3px solid var(--yellow); border-radius: 20px; background: #fff; font: inherit; font-size: clamp(3.2rem, 12vw, 5.5rem); cursor: grab; touch-action: none; user-select: none; box-shadow: 0 4px 0 #f1c352; transition: transform .3s, opacity .3s; }
+.pack-item.dragging { position: relative; z-index: 5; cursor: grabbing; transition: none; box-shadow: 0 12px 18px rgba(91,55,37,.25); }
+.pack-item.packed { opacity: 0; pointer-events: none; }
+.pack-item.hop { animation: hop .7s ease-out; }
+.baskets { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+.basket { position: relative; flex: 1 1 0; max-width: 300px; height: 200px; transform-origin: bottom; cursor: pointer; }
+/* Mehrere Behaelter: kleiner, damit drei nebeneinander passen. */
+.baskets.many { gap: 14px; }
+.baskets.many .basket { --s: clamp(3.6rem, 17vw, 6.5rem); height: calc(var(--s) * 1.65); }
+.baskets.many .basket-front { font-size: var(--s); }
+.baskets.many .basket-inside { bottom: calc(var(--s) * .95); font-size: calc(var(--s) * .34); left: 0; right: 0; }
+.basket.hop { animation: hop .7s ease-out; }
+.basket-inside { position: absolute; left: 12%; right: 12%; bottom: 118px; display: flex; flex-wrap: wrap-reverse; justify-content: center; font-size: 3rem; line-height: 1; }
+.basket-inside > span { margin: -6px -2px; }
+.basket-front { position: absolute; left: 0; right: 0; bottom: 0; font-size: 10rem; line-height: 1; }
+.basket-front, .basket-inside { pointer-events: none; }
+
+/* Statistik fuer die Eltern: Liste der Woerter mit den letzten Versuchen als farbige Punkte. */
+.game-shell:has(#stats-card:not(.hidden)) { width: min(100%, 740px); }
+button.score { border: 0; font-family: inherit; cursor: default; }
+.game-shell:has(#home-card:not(.hidden)) button.score { cursor: pointer; }
+.game-shell:has(#home-card:not(.hidden)) button.score:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(100,50,20,.12); }
+.stats-card { text-align: left; }
+.stats-card h1 { text-align: center; margin-bottom: 14px; }
+.stats-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
+.stats-tabs button { border: 3px solid var(--yellow); border-radius: 20px; background: #fff; color: var(--ink); font: inherit; font-size: 1.15rem; font-weight: bold; padding: 8px 18px; cursor: pointer; }
+.stats-tabs button.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.stats-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.stats-tools select { font: inherit; font-size: 1rem; padding: 6px 10px; border-radius: 12px; border: 2px solid #f1c352; background: #fff; color: var(--ink); }
+.stats-legend { font-size: .9rem; display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.stats-legend i:not(:first-child) { margin-left: 8px; }
+.stats-help { font-size: .88rem; color: #5b6b70; margin: 10px 0; line-height: 1.4; }
+.stats-list { max-height: calc(100vh - 380px); min-height: 160px; overflow-y: auto; padding-right: 4px; }
+.stats-group { font-size: 1.05rem; margin: 14px 0 6px; }
+.stats-group.bad { color: #d4493f; } .stats-group.mid { color: #c88a12; } .stats-group.good { color: #248b7b; }
+.stats-row { display: grid; grid-template-columns: 52px 1fr auto 58px; align-items: center; gap: 10px; padding: 6px 10px; margin-bottom: 6px; background: #fff; border-radius: 14px; cursor: pointer; }
+.stats-pic { font-size: 2.2rem; line-height: 1; text-align: center; }
+.stats-name b { display: block; font-size: 1.1rem; } .stats-name small { color: #6c7a7e; }
+.stats-dots { display: flex; gap: 4px; }
+.stats-card i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; }
+.stats-card i.g { background: #3db7a3; } .stats-card i.h { background: #ffc53d; } .stats-card i.n { background: #e4574f; }
+.stats-pct { text-align: right; font-weight: bold; }
+.stats-empty { text-align: center; padding: 30px 0; font-size: 1.1rem; }
+.stats-reset { display: block; margin: 6px auto 0; border: 0; background: none; color: #8a6d5a; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+@media (max-width: 520px) { .stats-row { grid-template-columns: 40px 1fr 50px; } .stats-dots { grid-column: 2 / 4; } .stats-pct { grid-row: 1; grid-column: 3; } .stats-pic { font-size: 1.8rem; } }
+
+/* Startseite: kleine Zeichen direkt hinter dem Titel jeder Kachel, was das Spiel uebt (Ohr = Hoeren, Sprechblase = Sprechen). */
+.tile-label { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; }
+.skills { display: inline-flex; gap: 3px; pointer-events: none; }
+.skill { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid var(--yellow); font-size: .95rem; line-height: 1; box-shadow: 0 2px 0 rgba(100,50,20,.15); }
+
+/* Startseite: Kachel wackelt, wenn ein Spiel noch keine gelernten Woerter hat. */
+.menu-choice.wrong { animation: shake .5s; }
+.stats-card i.empty { background: #e9dcc0; }
+.stats-legend.hidden { display: none; }
+
+/* Find It!: Szenenwahl mit drei Szenen pro Reihe. Szenen ohne gelernte Woerter sind grau. */
+.game-shell:has(#scene-card:not(.hidden)) { width: min(100%, 740px); }
+.scene-choices { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 520px) { .scene-choices { grid-template-columns: repeat(2, 1fr); } }
+.menu-choice.locked { opacity: .45; filter: grayscale(1); }
+
+/* Colors: Farben-Sudoku 4x4. Farben oben, darunter das Gitter mit etwas Abstand zwischen den 2x2-Bloecken. */
+.level-choices { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.level-choices .mini-grid { aspect-ratio: 1; width: 78%; }
+.level-dots { color: var(--teal); font-size: .9em; letter-spacing: 2px; }
+.colors-card { padding: 14px 18px 22px; }
+.colors-palette { display: flex; justify-content: center; gap: clamp(10px, 4vw, 22px); margin: 10px 0 18px; padding: 12px; border-radius: 22px; background: #fff; box-shadow: 0 4px 0 rgba(91,55,37,.08); }
+.color-pick { width: clamp(52px, 15vw, 70px); aspect-ratio: 1; border: 4px solid #fff; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .15s, box-shadow .15s; }
+.color-pick { cursor: grab; touch-action: none; user-select: none; }
+.color-pick.dragging { cursor: grabbing; transform: scale(.9); opacity: .6; }
+.color-pick.hop { animation: cellpop .35s ease-out; }
+.color-ghost { position: fixed; z-index: 50; width: 64px; height: 64px; border: 4px solid #fff; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 10px 18px rgba(91,55,37,.3); }
+.color-cell.drop-target { z-index: 1; box-shadow: inset 0 0 0 5px var(--orange); }
+/* Klassische Sudoku-Tabelle: duenne Linien zwischen den Feldern, dicke Linien um die 2x2-Quadrate und aussen.
+   Die Linien sind die Luecken (gap) im Gitter, durch die der Hintergrund scheint. */
+.colors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; width: min(100%, 400px, calc(100vh - 290px)); min-width: 250px; margin: 0 auto; padding: 5px; border-radius: 10px; overflow: hidden; background: var(--ink); }
+.color-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #b9b2a3; }
+.color-cell { position: relative; aspect-ratio: 1; border: 0; border-radius: 0; background: #fff; cursor: pointer; transition: background .15s; }
+.color-cell.empty { background: #fff; }
+.color-cell.given { cursor: default; }
+.color-cell.given::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.85); transform: translate(-50%, -50%); }
+.color-cell.clash { box-shadow: inset 0 0 0 5px var(--ink), inset 0 0 0 9px #fff; animation: shake .5s; }
+.color-cell.wrong { animation: shake .5s; }
+.color-cell.hop { animation: cellpop .35s ease-out; }
+@keyframes cellpop { 50% { transform: scale(1.12); } }
