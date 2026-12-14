@@ -215,6 +215,9 @@ const sentenceTopics = {
       { english: "I don't like that.", german: 'Das mag ich nicht.', svg: 'dontlike', need: [['don', 'do not', 'didn', 'no'], ['like', 'lie', 'light']] },
       { english: 'I like that!', german: 'Das mag ich!', svg: 'like', need: [['like', 'lie', 'light', 'lick']], avoid: ['don', 'do not', 'didn', 'not'] },
       { english: "I'm sorry!", german: 'Entschuldigung!', svg: 'sorry', need: [['sorry', 'sorri', 'sari', 'sorrie', 'saudi']] },
+      { english: "Let's play catch!", german: 'Lass uns Fangen spielen!', svg: 'catch', need: [['catch', 'cats', 'cash', 'ketch', 'kitsch']] },
+      { english: "Let's play hide and seek!", german: 'Lass uns Verstecken spielen!', svg: 'hideseek', need: [['hide', 'hyde', 'height', 'seek', 'seak']] },
+      { english: 'Bye! See you!', german: 'Tschüss! Bis bald!', svg: 'bye', need: [['bye', 'buy', 'bai', 'by', 'see you']] },
     ],
   },
 };
@@ -246,6 +249,12 @@ Object.assign(drawings, {
   like: sPic('#e3f6e0', `${sEmo('😍', 44, 66, 48)}${sEmo('👍', 78, 86, 26)}`),
   // Entschuldigung! Ein Kind weint, das andere bringt ein geheiltes Herz.
   sorry: sPic('#fdeaf2', `${sGround()}${sEmo('😢', 74, 62, 30)}${sEmo('🧒', 24, 84, 32)}${sEmo('❤️‍🩹', 50, 40, 22)}`),
+  // Lass uns Fangen spielen! Ein Kind rennt lachend weg, das andere greift mit der Hand nach ihm.
+  catch: sPic('#fff1c9', `${sGround()}${sEmo('🏃‍♀️', 26, 86, 36)}${sEmo('😆', 24, 34, 18)}${sEmo('🏃', 74, 86, 36)}${sEmo('🫲', 50, 60, 18)}${sArrow('M80 40 H90', '#f68b33')}${sArrow('M84 50 H94', '#f68b33')}`),
+  // Lass uns Verstecken spielen! Ein Kind haelt sich die Augen zu und zaehlt, das andere versteckt sich hinter dem Busch.
+  hideseek: sPic('#e6f7ff', `${sGround()}${sEmo('🙈', 22, 86, 30)}${sBubble(4, 8, 40, 24, 20, '1 2 3', 13)}${sEmo('🌳', 72, 88, 52)}${sEmo('👀', 90, 70, 12)}`),
+  // Tschuess! Bis bald! Zwei Kinder winken sich zum Abschied, die Sonne geht unter.
+  bye: sPic('#ffe0c2', `<circle cx="50" cy="76" r="17" fill="#ffb34d"/>${sGround()}${sEmo('🧒', 20, 86, 30)}${sEmo('👋', 38, 52, 20)}${sEmo('👧', 80, 86, 30, true)}${sEmo('👋', 62, 52, 20, true)}`),
 });
 function showPicture(element, word) {
   if (word.svg) element.innerHTML = drawings[word.svg]; else element.textContent = word.emoji;
