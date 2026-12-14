@@ -8,8 +8,8 @@ Das Spiel ist reines HTML, CSS und JavaScript und läuft direkt im Browser. Der 
 
 1. Die Spielseite in **Safari** öffnen.
 2. Auf **Teilen** tippen (Quadrat mit Pfeil nach oben).
-3. **Zum Home-Bildschirm** wählen und auf **Hinzufügen** tippen.
+3. **Zum Home-Bildschirm** wählen. Falls der Schalter **Als Web-App öffnen** erscheint, ihn ausschalten. Dann auf **Hinzufügen** tippen.
 
-Beim ersten Sprechspiel fragt das iPad nach dem Mikrofon. Bitte erlauben. Falls die Spracherkennung in der Home-Bildschirm-App nicht klappt, das Spiel direkt in Safari öffnen.
+Beim ersten Sprechspiel fragt das iPad nach dem Mikrofon. Bitte erlauben. Das Symbol öffnet das Spiel in Safari, weil die Spracherkennung im Vollbild-Modus oft nicht klappt.
 
 Diese Kopie wird automatisch aus dem Entwicklungs-Repository erzeugt. Vorschläge sind als Issue oder Pull Request willkommen; jede Änderung wird vor dem Übernehmen geprüft.
