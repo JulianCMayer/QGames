@@ -256,8 +256,8 @@ Object.assign(drawings, {
   waitforme: sPic('#eaf8e4', `${sGround()}${sEmo('🏃‍♀️', 78, 86, 40, true)}${sEmo('🏃', 26, 88, 36, true)}${sBubble(4, 8, 36, 26, 22, '✋', 16)}${sArrow('M48 56 H58', '#9ccbe8')}${sArrow('M46 66 H56', '#9ccbe8')}`),
   // Lass uns Freunde sein! Zwei Kinder, dazwischen ein grosses Herz und ein Handschlag.
   friends: sPic('#fdeaf2', `${sGround()}${sEmo('🧒', 20, 84, 30)}${sEmo('👧', 80, 84, 30, true)}${sEmo('💛', 50, 44, 30)}${sEmo('🤝', 50, 80, 18)}`),
-  // Bitte langsamer! Eine Schnecke auf dem Weg.
-  slower: sPic('#eaf8e4', `${sGround()}${sEmo('🐌', 50, 80, 50)}${sArrow('M14 40 H26', '#9ccbe8')}${sArrow('M10 50 H22', '#9ccbe8')}`),
+  // Bitte langsamer (sprechen)! Ein Kind redet ganz schnell (bla bla bla), das andere bittet mit der Schnecke um langsameres Sprechen.
+  slower: sPic('#e6f7ff', `${sGround()}${sBubble(4, 6, 50, 22, 18, 'blablabla', 10)}${sEmo('🧒', 20, 86, 30)}${sArrow('M60 12 H70', '#9ccbe8')}${sArrow('M60 22 H66', '#9ccbe8')}${sEmo('👧', 78, 86, 32, true)}<path d="M58 34 H92 Q96 34 96 38 V58 Q96 62 92 62 H84 L78 70 L76 62 H58 Q54 62 54 58 V38 Q54 34 58 34 Z" fill="#fff" stroke="#3db7a3" stroke-width="2.5" stroke-linejoin="round"/>${sEmo('🐌', 75, 56, 20)}`),
   // Ich bin dran! Ein Kind zeigt auf sich, ein Pfeil zeigt von oben auf das Kind, davor der Wuerfel.
   myturn: sPic('#fff4d6', `${sGround()}${sEmo('🙋', 42, 86, 40)}${sArrow('M42 8 V22')}<path d="M34 20 L42 30 L50 20 Z" fill="#3db7a3"/>${sEmo('🎲', 78, 88, 20)}${sEmo('⭐', 76, 30, 16)}`),
   // Stopp, bitte! Eine Hand vor einem Stoppschild.
