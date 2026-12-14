@@ -59,6 +59,11 @@ header { display: flex; justify-content: space-between; align-items: center; col
 .listen, .again, .speak { border: 0; border-radius: 50%; color: #fff; background: var(--teal); width: 72px; height: 72px; font: inherit; font-size: 2rem; font-weight: bold; cursor: pointer; box-shadow: 0 5px 0 #248b7b; transition: transform .12s, box-shadow .12s; }
 .listen:active, .again:active { transform: translateY(3px); box-shadow: 0 1px 0 #248b7b; }
 .question { margin: 22px 0 12px; font-size: 1.7rem; font-weight: bold; }
+/* First Sentences, Level 2: kleiner deutscher Hinweis unter dem Bild, damit Eltern mitlesen können. */
+.hint { margin: 2px 0 8px; min-height: 1.2em; color: #8a6a4a; font-size: 1rem; }
+.hint:empty { display: none; }
+/* Satz-Bilder füllen die Antwortknöpfe ganz aus, damit die kleinen Szenen gut erkennbar sind. */
+.answer .sentence-pic { width: 100%; height: 100%; }
 .answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
 .answer { aspect-ratio: 1; border: 3px solid #ffd66b; border-radius: 18px; color: var(--ink); background: #fff; padding: 6px; font: inherit; font-size: clamp(3.5rem, 13vw, 6rem); cursor: pointer; box-shadow: 0 4px 0 #f1c352; transition: transform .14s, background .14s; }
 /* Hover nur mit Maus: auf iPad und Handy bliebe die zuletzt angetippte Stelle sonst hellgelb. */
@@ -141,6 +146,46 @@ body:has(.game-shell.wide) { padding: 10px; }
   .hunt-speakers { grid-template-columns: repeat(4, 1fr); }
   .hunt-speaker { font-size: 1.8rem; }
   .hunt-speaker.found { font-size: 2.4rem; }
+}
+/* Handy hochkant: Das Wimmelbild ist so hoch wie der Platz zwischen Kopfzeile und Lautsprechern und dadurch
+   breiter als der Bildschirm. Das Kind schiebt es mit dem Finger hin und her; so bleiben die Bilder gross genug
+   zum Antippen. Die Vorleserin sitzt klein in der Kopfzeile neben dem Zurueck-Pfeil. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body:has(.game-shell.wide) { padding: 6px; place-items: start center; }
+  .hunt-card { padding: 8px 8px 10px; border-width: 3px; border-radius: 22px; }
+  #hunt-card .hunt-head { margin-bottom: 8px; }
+  #hunt-card .hunt-head .back { width: 44px; height: 44px; margin-right: 52px; }
+  .hunt-score { min-width: 56px; padding: 6px 9px; }
+  .game-shell.wide > header { left: 69px; top: 17px; bottom: auto; }
+  .game-shell.wide .narrator { width: 44px; height: 44px; }
+  .game-shell.wide .narrator .thought { left: 36px; top: 30px; }
+  .hunt-layout { gap: 8px; }
+  .hunt-scene { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; border-radius: 16px; scrollbar-width: thin; }
+  /* 108px: Raender, Kopfzeile und Abstaende; dazu zwei Reihen Lautsprecher, die (100vw - 58px) / 4 breit sind. */
+  .hunt-scene svg { --h: clamp(200px, calc(100vh - 112px - (100vw - 58px) / 2), 640px); --h: clamp(200px, calc(100dvh - 112px - (100vw - 58px) / 2), 640px);
+    height: var(--h); width: calc(var(--h) * 800 / 560); max-width: none; border-width: 2px; border-radius: 16px; box-shadow: none; }
+  .hunt-speakers { gap: 8px; }
+}
+/* Handy quer: Das Bild nimmt die ganze Hoehe ein. Rechts daneben stehen oben Zurueck und Sterne, darunter die
+   Lautsprecher in drei Reihen. Das freie neunte Feld unten rechts bekommt die Vorleserin. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .game-shell.wide { --s: min(72px, calc((100vh - 106px) / 3)); --s: min(72px, calc((100dvh - 106px) / 3)); }
+  body:has(.game-shell.wide) { padding: 6px; }
+  .hunt-card:not(.hidden) { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 8px 10px; padding: 8px; border-width: 3px; border-radius: 22px; height: calc(100vh - 12px); height: calc(100dvh - 12px); }
+  .hunt-layout { display: contents; }
+  #hunt-card .hunt-head { grid-column: 2; grid-row: 1; margin: 0; }
+  #hunt-card .hunt-head .back { width: 44px; height: 44px; }
+  #hunt-card .hunt-title { display: none; }
+  .hunt-score { min-width: 56px; padding: 6px 9px; }
+  .hunt-scene { grid-column: 1; grid-row: 1 / 3; align-self: center; justify-self: center; min-width: 0;
+    width: min(100%, calc((100vh - 34px) * 800 / 560)); width: min(100%, calc((100dvh - 34px) * 800 / 560)); }
+  .hunt-scene svg { border-width: 2px; border-radius: 16px; box-shadow: none; }
+  .hunt-speakers { grid-column: 2; grid-row: 2; align-self: end; grid-template-columns: repeat(3, var(--s)); gap: 8px; padding-bottom: 4px; }
+  .hunt-speaker { font-size: calc(var(--s) * .4); border-radius: 14px; }
+  .hunt-speaker.found { font-size: calc(var(--s) * .55); }
+  .game-shell.wide > header { left: auto; right: 17px; bottom: 21px; }
+  .game-shell.wide .narrator { width: var(--s); height: var(--s); }
+  .game-shell.wide .narrator .thought { left: auto; right: calc(var(--s) - 6px); }
 }
 @keyframes bob { 50% { transform: translateY(-8px) rotate(2deg); } }
 @keyframes sparkle { from { transform: scale(.5) rotate(-8deg); opacity: 0; } 55% { opacity: 1; } to { transform: scale(1.18) rotate(8deg); opacity: 0; } }
