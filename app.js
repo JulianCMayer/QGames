@@ -196,6 +196,66 @@ const drawings = {
   // Zaun (Gehege): Baer hinter einem Holzzaun.
   fence: '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><rect x="0" y="86" width="100" height="12" rx="4" fill="#7cc96f"/><text x="50" y="62" font-size="62" text-anchor="middle">🐻</text><g stroke="#99602f" stroke-width="6" stroke-linecap="round"><path d="M6 54 V96 M28 54 V96 M50 54 V96 M72 54 V96 M94 54 V96"/></g><g stroke="#c58a4f" stroke-width="6"><path d="M2 64 H98 M2 84 H98"/></g></svg>',
 };
+// ---------------------------------------------------------------------------
+// First Sentences: wie First Words, aber mit kurzen Saetzen, die das Spielen mit anderen Kindern leichter machen.
+// Level 1: Satz hoeren und das passende Bild antippen. Level 2: Bild sehen und den Satz selbst sagen.
+// Ganze Saetze erkennt der Browser selten Wort fuer Wort richtig. Darum zaehlen nur die wichtigsten Woerter (need):
+// Jede Gruppe in need muss vorkommen, und in einer Gruppe reicht eine der Schreibweisen.
+// Die Saetze stehen bewusst nicht in `themes`, damit Bubbles, Find It! & Co. keine Saetze als Woerter benutzen.
+const sentenceTopics = {
+  sentences: {
+    finish: 'Well done! Now you can play with everyone!',
+    words: [
+      { english: 'Can I play too?', german: 'Darf ich mitmachen?', svg: 'playtoo', need: [['can', 'could', 'may', 'ken'], ['play', 'pray', 'plate', 'blay']] },
+      { english: 'What are you playing?', german: 'Was spielt ihr?', svg: 'whatplaying', need: [['what', 'wat', 'was'], ['playing', 'praying', 'plain', 'play']] },
+      { english: "What's your name?", german: 'Wie heißt du?', svg: 'name', need: [['name', 'nam', 'naim', 'neighm']] },
+      { english: 'Come with me!', german: 'Komm mit!', svg: 'comewithme', need: [['come', 'calm', 'cum', 'kam', 'come on'], ['with', 'me', 'wid']] },
+      { english: 'Wait for me!', german: 'Warte auf mich!', svg: 'waitforme', need: [['wait', 'weight', 'wade', 'weigh'], ['me', 'for']] },
+      { english: 'Can you talk slower, please?', german: 'Kannst du bitte langsamer sprechen?', svg: 'slower', need: [['slow', 'flower', 'lower', 'slower', 'solo']] },
+      { english: "I don't like that.", german: 'Das mag ich nicht.', svg: 'dontlike', need: [['don', 'do not', 'didn', 'no'], ['like', 'lie', 'light']] },
+      { english: 'I like that!', german: 'Das mag ich!', svg: 'like', need: [['like', 'lie', 'light', 'lick']], avoid: ['don', 'do not', 'didn', 'not'] },
+      { english: "I'm sorry!", german: 'Entschuldigung!', svg: 'sorry', need: [['sorry', 'sorri', 'sari', 'sorrie', 'saudi']] },
+      { english: "Let's play catch!", german: 'Lass uns Fangen spielen!', svg: 'catch', need: [['catch', 'cats', 'cash', 'ketch', 'kitsch']] },
+      { english: "Let's play hide and seek!", german: 'Lass uns Verstecken spielen!', svg: 'hideseek', need: [['hide', 'hyde', 'height', 'seek', 'seak']] },
+      { english: 'Bye! See you!', german: 'Tschüss! Bis bald!', svg: 'bye', need: [['bye', 'buy', 'bai', 'by', 'see you']] },
+    ],
+  },
+};
+const allSentences = Object.values(sentenceTopics).flatMap((t) => t.words);
+// Bilder fuer die Saetze: ein farbiges Kaertchen mit Emoji-Figuren, Sprechblasen und Pfeilen.
+// Jedes Bild erzaehlt eine kleine Geschichte, damit das Kind den Satz auch ohne Lesen erkennt.
+const sPic = (bg, body) => `<svg class="sentence-pic" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="16" fill="${bg}"/>${body}</svg>`;
+const sEmo = (emoji, x, y, size, flip = false) => `<text x="${flip ? -x : x}" y="${y}" font-size="${size}" text-anchor="middle"${flip ? ' transform="scale(-1 1)"' : ''}>${emoji}</text>`;
+// Sprechblase mit Spitze nach unten (tail = x-Position der Spitze), darin Text oder Emoji.
+const sBubble = (x, y, w, h, tail, content, size = 16) => `<path d="M${x + 6} ${y} H${x + w - 6} Q${x + w} ${y} ${x + w} ${y + 6} V${y + h - 6} Q${x + w} ${y + h} ${x + w - 6} ${y + h} H${tail + 5} L${tail - 3} ${y + h + 9} L${tail - 3} ${y + h} H${x + 6} Q${x} ${y + h} ${x} ${y + h - 6} V${y + 6} Q${x} ${y} ${x + 6} ${y} Z" fill="#fff" stroke="#f68b33" stroke-width="2.5" stroke-linejoin="round"/><text x="${x + w / 2}" y="${y + h / 2 + size * .36}" font-size="${size}" font-weight="bold" fill="#f68b33" text-anchor="middle" font-family="Arial, sans-serif">${content}</text>`;
+const sGround = (color = '#9ed99a') => `<rect x="2" y="78" width="96" height="20" rx="0" fill="${color}"/><rect x="2" y="88" width="96" height="10" rx="8" fill="${color}"/>`;
+const sArrow = (d, color = '#3db7a3') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+Object.assign(drawings, {
+  // Darf ich mitmachen? Zwei Kinder spielen Ball, ein drittes meldet sich und fragt.
+  playtoo: sPic('#e6f7ff', `${sGround()}${sEmo('🙋', 22, 86, 34)}${sBubble(6, 8, 30, 24, 20, '?', 20)}${sEmo('🧒', 60, 82, 24)}${sEmo('👧', 86, 82, 24, true)}${sEmo('⚽', 73, 92, 12)}`),
+  // Was spielt ihr? Ein neugieriges Kind, in der Blase Spielsachen und ein Fragezeichen.
+  whatplaying: sPic('#fff4d6', `${sGround()}${sEmo('🤔', 26, 88, 34)}<path d="M38 8 H92 Q96 8 96 12 V48 Q96 52 92 52 H50 L36 64 L42 52 H38 Q34 52 34 48 V12 Q34 8 38 8 Z" fill="#fff" stroke="#f68b33" stroke-width="2.5" stroke-linejoin="round"/>${sEmo('🎲', 50, 30, 15)}${sEmo('🧩', 78, 30, 15)}${sEmo('🪀', 64, 47, 13)}<text x="88" y="48" font-size="16" font-weight="bold" fill="#f68b33" text-anchor="middle" font-family="Arial, sans-serif">?</text>`),
+  // Wie heisst du? Ein Kind winkt, das andere hat ein Namensschild mit Fragezeichen.
+  name: sPic('#fff4d6', `${sGround()}${sEmo('🧒', 26, 84, 32)}${sEmo('👋', 44, 52, 14)}${sEmo('👧', 76, 84, 32, true)}<rect x="62" y="16" width="30" height="22" rx="4" fill="#fff" stroke="#e4574f" stroke-width="2.5"/><rect x="62" y="16" width="30" height="7" rx="3" fill="#e4574f"/><text x="77" y="35" font-size="12" font-weight="bold" fill="#e4574f" text-anchor="middle" font-family="Arial, sans-serif">???</text>${sArrow('M77 39 V46', '#e4574f')}`),
+  // Komm mit! Ein Kind zeigt mit einem grossen Pfeil zur Rutsche.
+  comewithme: sPic('#e6f7ff', `${sGround()}${sEmo('🧒', 22, 84, 32)}${sEmo('👉', 42, 58, 14)}${sArrow('M48 46 Q62 26 76 40')}<path d="M72 34 L78 42 L68 44 Z" fill="#3db7a3"/>${sEmo('🛝', 78, 88, 34)}`),
+  // Warte auf mich! Ein Kind laeuft vorne weg, das andere ruft hinterher und hebt die Hand.
+  waitforme: sPic('#eaf8e4', `${sGround()}${sEmo('🏃‍♀️', 78, 86, 40, true)}${sEmo('🏃', 26, 88, 36, true)}${sBubble(4, 8, 36, 26, 22, '✋', 16)}${sArrow('M48 56 H58', '#9ccbe8')}${sArrow('M46 66 H56', '#9ccbe8')}`),
+  // Bitte langsamer (sprechen)! Ein Kind redet ganz schnell (bla bla bla), das andere bittet mit der Schnecke um langsameres Sprechen.
+  slower: sPic('#e6f7ff', `${sGround()}${sBubble(4, 6, 50, 22, 18, 'blablabla', 10)}${sEmo('🧒', 20, 86, 30)}${sArrow('M60 12 H70', '#9ccbe8')}${sArrow('M60 22 H66', '#9ccbe8')}${sEmo('👧', 78, 86, 32, true)}<path d="M58 34 H92 Q96 34 96 38 V58 Q96 62 92 62 H84 L78 70 L76 62 H58 Q54 62 54 58 V38 Q54 34 58 34 Z" fill="#fff" stroke="#3db7a3" stroke-width="2.5" stroke-linejoin="round"/>${sEmo('🐌', 75, 56, 20)}`),
+  // Das mag ich nicht. Ein unzufriedenes Gesicht mit Daumen nach unten.
+  dontlike: sPic('#ffe4e4', `${sEmo('😖', 44, 66, 48)}${sEmo('👎', 78, 86, 26)}`),
+  // Das mag ich! Ein strahlendes Gesicht mit Daumen nach oben (Gegenstueck zu "I don't like that.").
+  like: sPic('#e3f6e0', `${sEmo('😍', 44, 66, 48)}${sEmo('👍', 78, 86, 26)}`),
+  // Entschuldigung! Ein Kind weint, das andere bringt ein geheiltes Herz.
+  sorry: sPic('#fdeaf2', `${sGround()}${sEmo('😢', 74, 62, 30)}${sEmo('🧒', 24, 84, 32)}${sEmo('❤️‍🩹', 50, 40, 22)}`),
+  // Lass uns Fangen spielen! Ein Kind rennt lachend weg, das andere greift mit der Hand nach ihm.
+  catch: sPic('#fff1c9', `${sGround()}${sEmo('🏃‍♀️', 26, 86, 36)}${sEmo('😆', 24, 34, 18)}${sEmo('🏃', 74, 86, 36)}${sEmo('🫲', 50, 60, 18)}${sArrow('M80 40 H90', '#f68b33')}${sArrow('M84 50 H94', '#f68b33')}`),
+  // Lass uns Verstecken spielen! Ein Kind haelt sich die Augen zu und zaehlt, das andere versteckt sich hinter dem Busch.
+  hideseek: sPic('#e6f7ff', `${sGround()}${sEmo('🙈', 22, 86, 30)}${sBubble(4, 8, 40, 24, 20, '1 2 3', 13)}${sEmo('🌳', 72, 88, 52)}${sEmo('👀', 90, 70, 12)}`),
+  // Tschuess! Bis bald! Zwei Kinder winken sich zum Abschied, die Sonne geht unter.
+  bye: sPic('#ffe0c2', `<circle cx="50" cy="76" r="17" fill="#ffb34d"/>${sGround()}${sEmo('🧒', 20, 86, 30)}${sEmo('👋', 38, 52, 20)}${sEmo('👧', 80, 86, 30, true)}${sEmo('👋', 62, 52, 20, true)}`),
+});
 function showPicture(element, word) {
   if (word.svg) element.innerHTML = drawings[word.svg]; else element.textContent = word.emoji;
 }
@@ -205,7 +265,12 @@ let deck = [], round = 0, score = 0, locked = false, level = 1, misses = 0;
 // Nach so vielen erfolglosen Versuchen geht es ohne Stern zur naechsten Runde.
 const MAX_MISSES = 3;
 // Die Spracherkennung schreibt manche Woerter wie gleich klingende andere Woerter (flower -> flour).
-const matches = (heard, word) => [word.english, ...(word.soundsLike || [])].some((form) => heard.includes(form));
+// Bei Saetzen (need) muessen die wichtigsten Woerter vorkommen, jeweils als Wortanfang (sonst steckt "me" schon in "come").
+const heardWord = (heard, form) => new RegExp(`(^|[^a-z])${form}`).test(heard);
+// avoid: Woerter, die nicht vorkommen duerfen ("I like that!" darf nicht zu "I don't like that." passen).
+const matches = (heard, word) => (word.need
+  ? word.need.every((group) => group.some((form) => heardWord(heard, form))) && !(word.avoid || []).some((form) => heardWord(heard, form))
+  : [word.english, ...(word.soundsLike || [])].some((form) => heard.includes(form)));
 const $ = (id) => document.getElementById(id);
 // Fisher-Yates: jede Reihenfolge ist gleich wahrscheinlich (sort mit Zufall laesst Eintraege oft nah am alten Platz).
 function shuffle(items) {
@@ -290,17 +355,20 @@ function showCard(id) {
 let mode = 'words';
 function showHome() { showCard('home-card'); }
 function showMenu() { showCard('menu-card'); }
+// Zurueck: First Words zur Themenwahl, First Sentences (keine Themen) zur Startseite.
+function showTopics() { if (mode === 'sentences') showHome(); else showMenu(); }
 const gameTitles = { words: 'First Words', bubbles: 'Bubbles', missing: "What's Missing?", pack: 'Pack It!' };
 // Nur First Words hat eine Themenwahl. Bubbles, What's Missing? und Pack It! starten direkt mit den gelernten
 // Woertern aus allen Themen und brauchen mindestens drei davon (drei Bilder pro Runde).
 const PLAY_MIN_WORDS = 3;
 function openGame(game, tile) {
   if (game === 'words') { showMenu(); return; }
+  if (game === 'sentences') { chooseSentences('sentences'); return; }
   if (startPlay(game) === false) notLearnedYet(tile);
 }
 // Startseite: Spiele ausgrauen, fuer die noch nicht genug gelernte Woerter da sind. First Words geht immer.
 function playable(game) {
-  if (game === 'words' || game === 'colors') return true;
+  if (game === 'words' || game === 'sentences' || game === 'colors') return true;
   if (game === 'hunt') return Object.keys(scenes).some((key) => sceneKnown(key) > 0);
   const pool = knownWords(uniqueWords);
   return (game === 'pack' ? packSetup(pool).items : pool).length >= PLAY_MIN_WORDS;
@@ -310,19 +378,41 @@ function markPlayable() {
 }
 function notLearnedYet(tile) { wiggle(tile); say('Play First Words first!'); }
 function chooseTheme(themeKey) { theme = themes[themeKey]; words = theme.words; start(); }
-function start() { mode = 'words'; showCard('game-card'); deck = shuffle(words).slice(0, totalRounds); round = 0; score = 0; level = 1; $('score').textContent = score; showRound(); }
+function chooseSentences(key) { theme = sentenceTopics[key]; words = theme.words; start('sentences'); }
+// Was die Vorleserin sagt: bei Woertern "Find the apple.", bei Saetzen den ganzen Satz.
+const isSentences = () => mode === 'sentences';
+const asSaid = (word) => (/[.!?]$/.test(word.english) ? word.english : `${word.english}.`);
+const findText = (word, first) => (isSentences() ? (first ? `Find the picture. ${asSaid(word)}` : asSaid(word)) : `Find the ${word.english}.`);
+const sayText = (word) => (isSentences() ? `Say: ${asSaid(word)}` : `Say: ${word.english}.`);
+// First Sentences: nur vier Saetze pro Durchgang (ein Satz ist viel mehr als ein Wort). Eine Warteschlange im Browser
+// (qsgame-sentence-rotation) sorgt dafuer, dass der Reihe nach alle Saetze drankommen, bevor sich einer wiederholt.
+const SENTENCE_ROUNDS = 4, SENTENCE_ROTATION_KEY = 'qsgame-sentence-rotation';
+function sentenceDeck() {
+  const all = words.map((w) => w.english);
+  let queue = []; try { queue = JSON.parse(localStorage.getItem(SENTENCE_ROTATION_KEY)) || []; } catch (error) { /* neu anfangen */ }
+  queue = queue.filter((english, i) => all.includes(english) && queue.indexOf(english) === i);
+  const picked = [];
+  while (picked.length < Math.min(SENTENCE_ROUNDS, all.length)) {
+    if (!queue.length) queue = shuffle(all.filter((english) => !picked.includes(english)));
+    const english = queue.shift(); if (!picked.includes(english)) picked.push(english);
+  }
+  try { localStorage.setItem(SENTENCE_ROTATION_KEY, JSON.stringify(queue)); } catch (error) { /* egal */ }
+  return picked.map((english) => words.find((w) => w.english === english));
+}
+function start(kind = 'words') { mode = kind; showCard('game-card'); deck = kind === 'sentences' ? sentenceDeck() : shuffle(words).slice(0, totalRounds); round = 0; score = 0; level = 1; $('score').textContent = score; showRound(); }
 function showRound() {
   if (!wordsRunning()) return;
   locked = false; misses = 0; const word = deck[round]; if (level === 2) showPicture($('picture'), word); else $('picture').textContent = '👂'; $('picture').setAttribute('aria-label', word.german);
-  $('round-label').textContent = `Runde ${round + 1} von ${totalRounds}`; $('progress-fill').style.width = `${((round + 1) / totalRounds) * 100}%`; $('feedback').textContent = '';
+  $('round-label').textContent = `Runde ${round + 1} von ${deck.length}`; $('progress-fill').style.width = `${((round + 1) / deck.length) * 100}%`; $('feedback').textContent = '';
+  $('hint').textContent = isSentences() && level === 2 ? word.german : '';
   $('speak-button').classList.toggle('hidden', level !== 2); $('skip-button').classList.toggle('hidden', level !== 1); $('answers').classList.toggle('hidden', level === 2);
   if (level === 1) {
     const choices = shuffle([word, ...shuffle(words.filter((item) => item.english !== word.english)).slice(0, 2)]);
     $('answers').replaceChildren(...choices.map((choice) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'answer'; showPicture(b, choice); b.setAttribute('aria-label', choice.english); b.addEventListener('click', () => choose(choice, word, b)); return b; }));
-    setTimeout(() => say(`Find the ${word.english}.`), 200);
+    setTimeout(() => say(findText(word, round === 0)), 200);
   } else {
-    hear = { word, button: $('speak-button'), feedback: $('feedback'), active: () => mode === 'words' && level === 2 && !locked, hit: celebrate, miss: missed };
-    listenAfter(round === 0 ? say('Your turn! What is this?') : Promise.resolve());
+    hear = { word, button: $('speak-button'), feedback: $('feedback'), active: () => wordsRunning() && level === 2 && !locked, hit: celebrate, miss: missed };
+    listenAfter(round === 0 ? say(isSentences() ? 'Your turn! What do you say?' : 'Your turn! What is this?') : Promise.resolve());
   }
 }
 // Level 2 mischt neu, damit das Kind die Woerter nicht aus der Reihenfolge erraet. Die zuletzt gehoerten
@@ -333,8 +423,8 @@ function reshuffleForLevel2() {
   deck = [...early.slice(0, recentGap), ...shuffle([...early.slice(recentGap), ...deck.slice(-recentGap)])];
 }
 // Laeuft First Words noch? Nach dem Zurueck-Pfeil sollen spaete Ansagen nichts mehr weiterschalten.
-const wordsRunning = () => mode === 'words' && !$('game-card').classList.contains('hidden');
-function next() { if (!wordsRunning()) return; round += 1; if (round === totalRounds) { if (level === 1) { level = 2; round = 0; reshuffleForLevel2(); sayThen('Now look and say the word.', 1700, showRound); } else finish(); } else showRound(); }
+const wordsRunning = () => (mode === 'words' || mode === 'sentences') && !$('game-card').classList.contains('hidden');
+function next() { if (!wordsRunning()) return; round += 1; if (round === deck.length) { if (level === 1) { level = 2; round = 0; reshuffleForLevel2(); sayThen(isSentences() ? 'Now look and say it.' : 'Now look and say the word.', 1700, showRound); } else finish(); } else showRound(); }
 // Pfeil oben rechts: Level 1 ueberspringen und gleich mit dem Sprechen (Level 2) anfangen.
 function skipToSpeaking() {
   if (!wordsRunning() || level !== 1 || locked) return;
@@ -346,15 +436,16 @@ function skipToSpeaking() {
 // gesprochen mit Anlauf: "Well spoken!", angetippt oder gefunden: "Well done!".
 function praise(word, firstTry, spoken) {
   const words = spoken ? (firstTry ? 'Perfect!' : 'Well spoken!') : 'Well done!';
-  return `${word.english}! ${words}`;
+  return `${isSentences() ? asSaid(word) : `${word.english}!`} ${words}`;
 }
 function celebrate(word) { record(level === 1 ? 'hear' : 'speak', word, misses ? 'h' : 'g'); locked = true; score += 1; $('score').textContent = score; $('feedback').textContent = '⭐'; $('celebration').classList.add('active'); sayThen(praise(word, !misses, level === 2), 1400, () => { $('celebration').classList.remove('active'); next(); }); }
-function choose(choice, word, button) { if (locked) return; if (choice.english !== word.english) { misses += 1; button.classList.add('wrong'); $('feedback').textContent = '👂'; say(`Listen. Find the ${word.english}.`); setTimeout(() => button.classList.remove('wrong'), 600); return; } button.classList.add('correct'); $('answers').querySelectorAll('button').forEach((b) => b.disabled = true); celebrate(word); }
+function choose(choice, word, button) { if (locked) return; if (choice.english !== word.english) { misses += 1; button.classList.add('wrong'); $('feedback').textContent = '👂'; say(isSentences() ? `Listen. ${asSaid(word)}` : `Listen. Find the ${word.english}.`); setTimeout(() => button.classList.remove('wrong'), 600); return; } button.classList.add('correct'); $('answers').querySelectorAll('button').forEach((b) => b.disabled = true); celebrate(word); }
 // Level 2: Nach jeder Ansage hoert das Mikrofon von selbst zu, bis das Kind etwas gesagt hat.
 // Jede Antwort bekommt eine eigene, kurze Erkennung. So mischen sich keine alten Woerter
 // oder Ansagen in die Auswertung.
 // Worauf gerade gehoert wird: das erwartete Wort, Mikrofon-Knopf und Rueckmeldezeile der aktiven Karte,
 // ob noch zugehoert werden soll (active) und was bei Treffer (hit) oder falschem Wort (miss) passiert.
+// ignore (nur What's Missing?): Woerter, die beim Vergleich nicht zaehlen, weil die Bilder noch zu sehen sind.
 // So nutzen First Words (Level 2) und What's Missing? dieselbe Erkennung.
 let recognition = null, listenTurn = 0, micBlocked = false, hear = null;
 const canListen = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
@@ -369,6 +460,12 @@ function listenAfter(speech) {
   const turn = listenTurn;
   Promise.race([speech, wait(6000)]).then(() => wait(300)).then(() => { if (turn === listenTurn) listen(); });
 }
+// Entfernt ganze Woerter (auch mit Mehrzahl-s) aus dem Gehoerten. What's Missing? nimmt so die Namen der
+// noch sichtbaren Bilder heraus: Wer "balloon" sagt, obwohl der Ballon noch da ist und "ball" fehlt,
+// hat nicht das fehlende Bild genannt ("ball" steckt nur zufaellig in "balloon").
+function withoutWords(heard, names = []) {
+  return names.reduce((text, name) => text.replace(new RegExp(`(^|[^a-z])${name.toLowerCase()}(e?s)?(?![a-z])`, 'g'), '$1 '), heard);
+}
 function listen() {
   const ctx = hear;
   if (recognition || !ctx || !ctx.active()) return;
@@ -380,7 +477,7 @@ function listen() {
   r.onstart = () => setMicState(true);
   r.onresult = (event) => {
     heard = [...event.results].map((result) => [...result].map((answer) => answer.transcript.toLowerCase()).join(' ')).join(' ').trim();
-    if (matches(heard, word)) ctx.hit(word);
+    if (matches(withoutWords(heard, ctx.ignore), word)) ctx.hit(word);
   };
   r.onerror = (event) => {
     if (event.error === 'not-allowed' || event.error === 'service-not-allowed') micBlocked = true;
@@ -402,8 +499,8 @@ function listen() {
 function stopListening() { pauseListening(); }
 function missed(word) {
   misses += 1; $('feedback').textContent = '👂';
-  if (misses < MAX_MISSES) { listenAfter(say(`Almost! Say: ${word.english}.`)); return; }
-  record('speak', word, 'n'); locked = true; sayThen(`Good try! ${word.english}. Let's go on.`, 1400, next);
+  if (misses < MAX_MISSES) { listenAfter(say(`Almost! ${sayText(word)}`)); return; }
+  record('speak', word, 'n'); locked = true; sayThen(`Good try! ${isSentences() ? asSaid(word) : `${word.english}.`} Let's go on.`, 1400, next);
 }
 function listenForWord() { if (!hear || !hear.active()) return; micBlocked = false; pauseListening(); listen(); }
 function finish(text = theme.finish) { showCard('finish-card'); $('finish-text').textContent = '⭐ ⭐ ⭐'; say(text); }
@@ -463,15 +560,16 @@ function themeName(key) { const tile = document.querySelector(`[data-theme="${ke
 function showStats() {
   const select = $('stats-theme');
   if (!select.options.length) {
-    select.append(new Option('All topics', 'all'), ...Object.keys(themes).map((key) => new Option(themeName(key), key)));
+    select.append(new Option('All topics', 'all'), ...Object.keys(themes).map((key) => new Option(themeName(key), key)),
+      new Option('First Sentences', 'sentences'));
   }
   select.value = statsTheme;
   showCard('stats-card');
   renderStats();
 }
 const statsHelp = {
-  hear: 'Results from First Words only. Listening: find the picture for the word you hear (level 1). Each word counts its last 10 tries.',
-  speak: 'Results from First Words only. Speaking: say the word (level 2). Each word counts its last 10 tries.',
+  hear: 'Results from First Words and First Sentences. Listening: find the picture for the word you hear (level 1). Each word counts its last 10 tries.',
+  speak: 'Results from First Words and First Sentences. Speaking: say the word or sentence (level 2). Each word counts its last 10 tries.',
   memory: `A word counts as learned on a day when your child gets it right in First Words. Short-term: learned today or yesterday. Long-term: right on the first try on ${LONG_TERM_DAYS} different days, it stays for good. The dots show these days. Find It!, Bubbles, What's Missing? and Pack It! only use short-term and long-term words.`,
 };
 const memoryGroups = [
@@ -484,7 +582,7 @@ function renderStats() {
   $('stats-help').textContent = statsHelp[statsSkill];
   $('stats-legend').classList.toggle('hidden', statsSkill === 'memory');
   // Woerter, die in mehreren Themen vorkommen, nur einmal zeigen.
-  const pool = statsTheme === 'all' ? allWords : themes[statsTheme].words;
+  const pool = statsTheme === 'all' ? [...allWords, ...allSentences] : (themes[statsTheme] || sentenceTopics[statsTheme]).words;
   if (statsSkill === 'memory') { renderMemory(pool); return; }
   const data = loadStats()[statsSkill];
   const seen = new Set(), list = [];
@@ -1427,13 +1525,15 @@ function startHunt(sceneKey = lastScene) {
     item.speaker = b; return b;
   }));
   showCard('hunt-card');
+  // Auf dem Handy hochkant ist das Bild breiter als der Bildschirm: in der Mitte beginnen.
+  const box = $('hunt-scene'); box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
   say('Tap a speaker. Then find the picture.');
 }
 function tapSpeaker(item) {
   if (hunt.done.has(item)) {
     // Schon erledigt: Wort noch einmal hoeren, das Bild im Wimmelbild huepft kurz.
     say(`${item.word.english}!`);
-    hop(item.element);
+    hopInScene(item.element);
     return;
   }
   hunt.active = item;
@@ -1442,12 +1542,18 @@ function tapSpeaker(item) {
 }
 // Die Sterne stehen beim Wimmelbild in der Titelzeile (die Kopfzeile ist ausgeblendet).
 function showHuntScore() { $('score').textContent = score; $('hunt-score').textContent = score; }
+// Huepfendes Bild im Wimmelbild: Ist das Bild breiter als der Bildschirm (Handy hochkant), erst dorthin schieben.
+function hopInScene(element) {
+  const box = $('hunt-scene');
+  if (box.scrollWidth > box.clientWidth + 1) element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  hop(element);
+}
 function hop(element) { element.classList.remove('hop'); void element.getBoundingClientRect(); element.classList.add('hop'); }
 function wiggle(element) { element.classList.remove('wrong'); void element.getBoundingClientRect(); element.classList.add('wrong'); setTimeout(() => element.classList.remove('wrong'), 600); }
 // Ein Wort ist erledigt: Bild statt Lautsprecher zeigen, im Wimmelbild huepfen lassen.
 function completeHuntItem(item, found) {
   hunt.done.add(item); hunt.active = null; hunt.busy = true;
-  hop(item.element);
+  hopInScene(item.element);
   item.speaker.classList.remove('active'); item.speaker.classList.add('found');
   showPicture(item.speaker, item.word); item.speaker.setAttribute('aria-label', item.word.english);
   if (found) { score += 1; showHuntScore(); $('hunt-celebration').classList.add('active'); }
@@ -1605,7 +1711,7 @@ async function missingRound(game, word) {
   game.busy = false;
   if (canListen) {
     $('play-speak').classList.remove('hidden');
-    hear = { word, button: $('play-speak'), feedback: $('play-feedback'), active: () => playing(game) && !game.busy, hit: () => missingFound(game, true), miss: () => missingMissed(game) };
+    hear = { word, button: $('play-speak'), feedback: $('play-feedback'), active: () => playing(game) && !game.busy, hit: () => missingFound(game, true), miss: () => missingMissed(game), ignore: shown.filter((item) => item !== word).map((item) => item.english) };
     listenAfter(say('What is missing?'));
   } else {
     choices.replaceChildren(...shuffle([word, ...others(word, 2, shown)]).map((item) => {
@@ -1873,12 +1979,12 @@ function repeatPlay() {
   else if (play.game === 'pack') say(packSay(play));
   else if (canListen) listenAfter(say('What is missing?')); else say('What is missing?');
 }
-$('listen-button').addEventListener('click', () => { if (level === 1) say(`Find the ${deck[round].english}.`); else if (!locked) listenAfter(say(`Say: ${deck[round].english}.`)); });
+$('listen-button').addEventListener('click', () => { if (level === 1) say(findText(deck[round], false)); else if (!locked) listenAfter(say(sayText(deck[round]))); });
 $('speak-button').addEventListener('click', listenForWord);
-$('again-button').addEventListener('click', () => { if (mode === 'colors') startColors(); else if (mode === 'hunt') { if (startHunt() === false && showScenes() === false) showHome(); } else if (mode === 'words') start(); else if (startPlay(mode) === false) showHome(); });
-$('menu-button').addEventListener('click', () => { if (mode === 'colors') showColorLevels(); else if (mode === 'words') showMenu(); else if (mode !== 'hunt' || showScenes() === false) showHome(); });
+$('again-button').addEventListener('click', () => { if (mode === 'colors') startColors(); else if (mode === 'hunt') { if (startHunt() === false && showScenes() === false) showHome(); } else if (mode === 'words' || mode === 'sentences') start(mode); else if (startPlay(mode) === false) showHome(); });
+$('menu-button').addEventListener('click', () => { if (mode === 'colors') showColorLevels(); else if (mode === 'words' || mode === 'sentences') showTopics(); else if (mode !== 'hunt' || showScenes() === false) showHome(); });
 $('back-button').addEventListener('click', showHome);
-['words', 'bubbles', 'missing', 'pack'].forEach((game) => document.querySelector(`[data-open="${game}"]`).addEventListener('click', (event) => openGame(game, event.currentTarget)));
+['words', 'sentences', 'bubbles', 'missing', 'pack'].forEach((game) => document.querySelector(`[data-open="${game}"]`).addEventListener('click', (event) => openGame(game, event.currentTarget)));
 $('play-back-button').addEventListener('click', showHome);
 $('narrator').addEventListener('click', () => { if (!window.claudeVoiceActive) { nextVoice(); showBrowserVoice(); } say('Hello! I will read to you.'); });
 // iPad und iPhone spielen Sprache erst ab, wenn beim ersten Tippen schon einmal etwas gesprochen wurde.
@@ -1888,7 +1994,8 @@ function unlockSpeech() {
   const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u);
 }
 ['touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, unlockSpeech, { capture: true, once: true }));
-$('game-back-button').addEventListener('click', showMenu); $('skip-button').addEventListener('click', skipToSpeaking);
+$('game-back-button').addEventListener('click', showTopics);
+ $('skip-button').addEventListener('click', skipToSpeaking);
 $('play-listen').addEventListener('click', repeatPlay);
 $('play-speak').addEventListener('click', listenForWord);
 document.querySelector('[data-open="hunt"]').addEventListener('click', (event) => { if (showScenes() === false) notLearnedYet(event.currentTarget); });
