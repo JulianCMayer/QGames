@@ -15,7 +15,7 @@ const themes = {
     finish: 'Well done! You are a star!',
     words: [
       { english: 'table', german: 'Tisch', emoji: '', svg: 'table', soundsLike: ['tabel', 'tablet'] },
-      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare'] },
+      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare', 'char', 'cheer', 'chain', 'chia'] },
       { english: 'waiter', german: 'Kellner', emoji: '🤵', soundsLike: ['water', 'wader', 'whiter'] },
       { english: 'chef', german: 'Koch', emoji: '🧑‍🍳', soundsLike: ['shef', 'sheff', 'jeff'] },
       { english: 'plate', german: 'Teller', emoji: '🍽️', soundsLike: ['played', 'plait'] },
@@ -135,7 +135,7 @@ const themes = {
     words: [
       { english: 'bed', german: 'Bett', emoji: '🛏️', soundsLike: ['bad', 'bet', 'bett', 'beds'] },
       { english: 'sofa', german: 'Sofa', emoji: '', svg: 'sofa', soundsLike: ['sopha', 'sofer', 'so far', 'soda', 'sofas'] },
-      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare'] },
+      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare', 'char', 'cheer', 'chain', 'chia'] },
       { english: 'table', german: 'Tisch', emoji: '', svg: 'table', soundsLike: ['tabel', 'tablet'] },
       { english: 'lamp', german: 'Lampe', emoji: '', svg: 'lamp', soundsLike: ['lamb', 'lump', 'lamps'] },
       { english: 'wardrobe', german: 'Kleiderschrank', emoji: '', svg: 'wardrobe', soundsLike: ['war drobe', 'word robe', 'wardrop', 'robe', 'wardrobes'] },
