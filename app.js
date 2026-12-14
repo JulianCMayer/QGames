@@ -15,7 +15,7 @@ const themes = {
     finish: 'Well done! You are a star!',
     words: [
       { english: 'table', german: 'Tisch', emoji: '', svg: 'table', soundsLike: ['tabel', 'tablet'] },
-      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare'] },
+      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare', 'char', 'cheer', 'chain', 'chia'] },
       { english: 'waiter', german: 'Kellner', emoji: '🤵', soundsLike: ['water', 'wader', 'whiter'] },
       { english: 'chef', german: 'Koch', emoji: '🧑‍🍳', soundsLike: ['shef', 'sheff', 'jeff'] },
       { english: 'plate', german: 'Teller', emoji: '🍽️', soundsLike: ['played', 'plait'] },
@@ -135,7 +135,7 @@ const themes = {
     words: [
       { english: 'bed', german: 'Bett', emoji: '🛏️', soundsLike: ['bad', 'bet', 'bett', 'beds'] },
       { english: 'sofa', german: 'Sofa', emoji: '', svg: 'sofa', soundsLike: ['sopha', 'sofer', 'so far', 'soda', 'sofas'] },
-      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare'] },
+      { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare', 'char', 'cheer', 'chain', 'chia'] },
       { english: 'table', german: 'Tisch', emoji: '', svg: 'table', soundsLike: ['tabel', 'tablet'] },
       { english: 'lamp', german: 'Lampe', emoji: '', svg: 'lamp', soundsLike: ['lamb', 'lump', 'lamps'] },
       { english: 'wardrobe', german: 'Kleiderschrank', emoji: '', svg: 'wardrobe', soundsLike: ['war drobe', 'word robe', 'wardrop', 'robe', 'wardrobes'] },
@@ -448,6 +448,24 @@ function choose(choice, word, button) { if (locked) return; if (choice.english !
 // ignore (nur What's Missing?): Woerter, die beim Vergleich nicht zaehlen, weil die Bilder noch zu sehen sind.
 // So nutzen First Words (Level 2) und What's Missing? dieselbe Erkennung.
 let recognition = null, listenTurn = 0, micBlocked = false, hear = null;
+// Sprache der Erkennung. Kennt das Geraet indisches Englisch nicht (z. B. manche iPhones), nimmt es amerikanisches.
+let listenLang = 'en-IN';
+// Meldet ein Mikrofon-Problem klein unten auf der Seite, damit Eltern sehen, was los ist. Leerer Text blendet es aus.
+const MIC_PROBLEMS = {
+  'not-allowed': 'Mikrofon nicht erlaubt. Bitte in den Browser-Einstellungen das Mikrofon für diese Seite erlauben.',
+  'service-not-allowed': 'Spracherkennung nicht erlaubt. iPhone/iPad: Diktierfunktion einschalten und das Spiel in Safari öffnen (nicht über das App-Symbol).',
+  'audio-capture': 'Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.',
+  'network': 'Spracherkennung braucht Internet. Bitte Verbindung prüfen.',
+  'language-not-supported': 'Dieses Gerät erkennt kein Englisch. Bitte Englisch als Diktiersprache hinzufügen.',
+};
+function showMicProblem(error) {
+  if ($('mic-status')) return; // Claude-Artefakt: dort zeigt claude-voice.js den Mikrofon-Zustand selbst.
+  let el = $('mic-problem');
+  if (!el) { el = document.createElement('small'); el.id = 'mic-problem'; el.style.cssText = 'display:block;margin-top:6px;font-weight:normal'; document.querySelector('footer').append(el); }
+  // iPhone/iPad, gestartet ueber das Symbol auf dem Home-Bildschirm: dort klappt Apples Spracherkennung oft nicht.
+  const homeScreen = navigator.standalone === true ? ' Tipp: Das Spiel direkt in der Safari-App öffnen, nicht über das Symbol auf dem Home-Bildschirm.' : '';
+  el.textContent = error ? `🎙️ ${MIC_PROBLEMS[error] || `Mikrofon-Fehler: ${error}`}${homeScreen} Danach auf 🎙️ tippen.` : '';
+}
 const canListen = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
 function setMicState(on) { if (!hear) return; hear.button.classList.toggle('listening', on); if (on && hear.active()) hear.feedback.textContent = '🎙️'; }
 function pauseListening() {
@@ -473,15 +491,19 @@ function listen() {
   if (!Recognition) { say('Please use Chrome or Edge for the speaking game.', 'en-GB'); return; }
   const word = ctx.word, turn = listenTurn, r = new Recognition();
   let heard = '';
-  recognition = r; r.lang = 'en-IN'; r.continuous = false; r.interimResults = true; r.maxAlternatives = 3;
-  r.onstart = () => setMicState(true);
+  recognition = r; r.lang = listenLang; r.continuous = false; r.interimResults = true; r.maxAlternatives = 3;
+  r.onstart = () => { setMicState(true); showMicProblem(''); };
   r.onresult = (event) => {
     heard = [...event.results].map((result) => [...result].map((answer) => answer.transcript.toLowerCase()).join(' ')).join(' ').trim();
     if (matches(withoutWords(heard, ctx.ignore), word)) ctx.hit(word);
   };
   r.onerror = (event) => {
-    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') micBlocked = true;
-    if (event.error !== 'no-speech' && event.error !== 'aborted') console.warn('Mikrofon-Fehler:', event.error);
+    if (event.error === 'no-speech' || event.error === 'aborted') return;
+    console.warn('Mikrofon-Fehler:', event.error);
+    // Andere Sprache probieren, das Zuhoeren geht dann von selbst weiter.
+    if (event.error === 'language-not-supported' && listenLang !== 'en-US') { listenLang = 'en-US'; return; }
+    // Jeder andere Fehler wuerde sich beim stillen Neustart nur wiederholen: anhalten, Grund zeigen, 🎙️ zum Neuversuch.
+    micBlocked = true; showMicProblem(event.error);
   };
   r.onend = () => {
     if (recognition === r) recognition = null;
