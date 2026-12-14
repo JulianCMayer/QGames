@@ -384,7 +384,22 @@ const isSentences = () => mode === 'sentences';
 const asSaid = (word) => (/[.!?]$/.test(word.english) ? word.english : `${word.english}.`);
 const findText = (word, first) => (isSentences() ? (first ? `Find the picture. ${asSaid(word)}` : asSaid(word)) : `Find the ${word.english}.`);
 const sayText = (word) => (isSentences() ? `Say: ${asSaid(word)}` : `Say: ${word.english}.`);
-function start(kind = 'words') { mode = kind; showCard('game-card'); deck = shuffle(words).slice(0, totalRounds); round = 0; score = 0; level = 1; $('score').textContent = score; showRound(); }
+// First Sentences: nur vier Saetze pro Durchgang (ein Satz ist viel mehr als ein Wort). Eine Warteschlange im Browser
+// (qsgame-sentence-rotation) sorgt dafuer, dass der Reihe nach alle Saetze drankommen, bevor sich einer wiederholt.
+const SENTENCE_ROUNDS = 4, SENTENCE_ROTATION_KEY = 'qsgame-sentence-rotation';
+function sentenceDeck() {
+  const all = words.map((w) => w.english);
+  let queue = []; try { queue = JSON.parse(localStorage.getItem(SENTENCE_ROTATION_KEY)) || []; } catch (error) { /* neu anfangen */ }
+  queue = queue.filter((english, i) => all.includes(english) && queue.indexOf(english) === i);
+  const picked = [];
+  while (picked.length < Math.min(SENTENCE_ROUNDS, all.length)) {
+    if (!queue.length) queue = shuffle(all.filter((english) => !picked.includes(english)));
+    const english = queue.shift(); if (!picked.includes(english)) picked.push(english);
+  }
+  try { localStorage.setItem(SENTENCE_ROTATION_KEY, JSON.stringify(queue)); } catch (error) { /* egal */ }
+  return picked.map((english) => words.find((w) => w.english === english));
+}
+function start(kind = 'words') { mode = kind; showCard('game-card'); deck = kind === 'sentences' ? sentenceDeck() : shuffle(words).slice(0, totalRounds); round = 0; score = 0; level = 1; $('score').textContent = score; showRound(); }
 function showRound() {
   if (!wordsRunning()) return;
   locked = false; misses = 0; const word = deck[round]; if (level === 2) showPicture($('picture'), word); else $('picture').textContent = '👂'; $('picture').setAttribute('aria-label', word.german);
