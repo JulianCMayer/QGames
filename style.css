@@ -64,7 +64,6 @@ header { display: flex; justify-content: space-between; align-items: center; col
 .hint:empty { display: none; }
 /* Satz-Bilder füllen die Antwortknöpfe ganz aus, damit die kleinen Szenen gut erkennbar sind. */
 .answer .sentence-pic { width: 100%; height: 100%; }
-#sentences-card .menu-choices { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
 .answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
 .answer { aspect-ratio: 1; border: 3px solid #ffd66b; border-radius: 18px; color: var(--ink); background: #fff; padding: 6px; font: inherit; font-size: clamp(3.5rem, 13vw, 6rem); cursor: pointer; box-shadow: 0 4px 0 #f1c352; transition: transform .14s, background .14s; }
 /* Hover nur mit Maus: auf iPad und Handy bliebe die zuletzt angetippte Stelle sonst hellgelb. */

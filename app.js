@@ -203,29 +203,16 @@ const drawings = {
 // Jede Gruppe in need muss vorkommen, und in einer Gruppe reicht eine der Schreibweisen.
 // Die Saetze stehen bewusst nicht in `themes`, damit Bubbles, Find It! & Co. keine Saetze als Woerter benutzen.
 const sentenceTopics = {
-  joinin: {
+  sentences: {
     finish: 'Well done! Now you can play with everyone!',
     words: [
       { english: 'Can I play too?', german: 'Darf ich mitmachen?', svg: 'playtoo', need: [['can', 'could', 'may', 'ken'], ['play', 'pray', 'plate', 'blay']] },
       { english: 'What are you playing?', german: 'Was spielt ihr?', svg: 'whatplaying', need: [['what', 'wat', 'was'], ['playing', 'praying', 'plain', 'play']] },
-      { english: 'Do you want to play?', german: 'Willst du mitspielen?', svg: 'wanttoplay', need: [['want', 'wanna', 'won'], ['play', 'pray', 'plate']] },
-      { english: "Let's play together!", german: 'Lass uns zusammen spielen!', svg: 'together', need: [['together', 'to gather', 'gather', 'tugether']] },
       { english: "What's your name?", german: 'Wie heißt du?', svg: 'name', need: [['name', 'nam', 'naim', 'neighm']] },
       { english: 'Come with me!', german: 'Komm mit!', svg: 'comewithme', need: [['come', 'calm', 'cum', 'kam', 'come on'], ['with', 'me', 'wid']] },
       { english: 'Wait for me!', german: 'Warte auf mich!', svg: 'waitforme', need: [['wait', 'weight', 'wade', 'weigh'], ['me', 'for']] },
-      { english: "Let's be friends!", german: 'Lass uns Freunde sein!', svg: 'friends', need: [['friend', 'fren', 'friends']] },
-    ],
-  },
-  playtime: {
-    finish: 'Well done! You are a great friend!',
-    words: [
-      { english: 'Slower, please!', german: 'Bitte langsamer!', svg: 'slower', need: [['slow', 'flower', 'lower', 'slower', 'solo']] },
-      { english: 'My turn!', german: 'Ich bin dran!', svg: 'myturn', need: [['turn', 'tern', 'term', 'torn', 'ton', 'turned']] },
-      { english: 'Stop, please!', german: 'Stopp, bitte!', svg: 'stop', need: [['stop', 'stopp', 'top', 'shop']] },
-      { english: 'Help me, please!', german: 'Hilf mir, bitte!', svg: 'helpme', need: [['help', 'hell', 'held', 'yelp']] },
-      { english: 'One more time!', german: 'Noch einmal!', svg: 'onemore', need: [['more', 'moa', 'moor', 'again']] },
+      { english: 'Can you talk slower, please?', german: 'Kannst du bitte langsamer sprechen?', svg: 'slower', need: [['slow', 'flower', 'lower', 'slower', 'solo']] },
       { english: "I don't like that.", german: 'Das mag ich nicht.', svg: 'dontlike', need: [['don', 'do not', 'didn', 'no'], ['like', 'lie', 'light']] },
-      { english: 'Look at me!', german: 'Schau mal!', svg: 'lookatme', need: [['look', 'luck', 'lock', 'book']] },
       { english: "I'm sorry!", german: 'Entschuldigung!', svg: 'sorry', need: [['sorry', 'sorri', 'sari', 'sorrie', 'saudi']] },
     ],
   },
@@ -244,32 +231,16 @@ Object.assign(drawings, {
   playtoo: sPic('#e6f7ff', `${sGround()}${sEmo('🙋', 22, 86, 34)}${sBubble(6, 8, 30, 24, 20, '?', 20)}${sEmo('🧒', 60, 82, 24)}${sEmo('👧', 86, 82, 24, true)}${sEmo('⚽', 73, 92, 12)}`),
   // Was spielt ihr? Ein neugieriges Kind, in der Blase Spielsachen und ein Fragezeichen.
   whatplaying: sPic('#fff4d6', `${sGround()}${sEmo('🤔', 26, 88, 34)}<path d="M38 8 H92 Q96 8 96 12 V48 Q96 52 92 52 H50 L36 64 L42 52 H38 Q34 52 34 48 V12 Q34 8 38 8 Z" fill="#fff" stroke="#f68b33" stroke-width="2.5" stroke-linejoin="round"/>${sEmo('🎲', 50, 30, 15)}${sEmo('🧩', 78, 30, 15)}${sEmo('🪀', 64, 47, 13)}<text x="88" y="48" font-size="16" font-weight="bold" fill="#f68b33" text-anchor="middle" font-family="Arial, sans-serif">?</text>`),
-  // Willst du mitspielen? Ein Kind haelt einem allein stehenden Kind den Ball hin.
-  wanttoplay: sPic('#eaf8e4', `${sGround()}${sEmo('🧒', 24, 84, 34)}${sEmo('🫴', 47, 66, 16)}${sEmo('⚽', 48, 56, 14)}${sEmo('👧', 80, 84, 32, true)}${sBubble(10, 8, 30, 24, 24, '?', 20)}`),
-  // Lass uns zusammen spielen! Zwei Kinder an der Hand, um sie herum Spielsachen.
-  together: sPic('#fdeaf2', `${sGround()}${sEmo('🧑‍🤝‍🧑', 50, 82, 46)}${sEmo('🎈', 14, 34, 16)}${sEmo('🎈', 86, 30, 16)}${sEmo('🧸', 16, 92, 14)}${sEmo('🪁', 84, 92, 14)}${sEmo('✨', 50, 22, 14)}`),
   // Wie heisst du? Ein Kind winkt, das andere hat ein Namensschild mit Fragezeichen.
   name: sPic('#fff4d6', `${sGround()}${sEmo('🧒', 26, 84, 32)}${sEmo('👋', 44, 52, 14)}${sEmo('👧', 76, 84, 32, true)}<rect x="62" y="16" width="30" height="22" rx="4" fill="#fff" stroke="#e4574f" stroke-width="2.5"/><rect x="62" y="16" width="30" height="7" rx="3" fill="#e4574f"/><text x="77" y="35" font-size="12" font-weight="bold" fill="#e4574f" text-anchor="middle" font-family="Arial, sans-serif">???</text>${sArrow('M77 39 V46', '#e4574f')}`),
   // Komm mit! Ein Kind zeigt mit einem grossen Pfeil zur Rutsche.
   comewithme: sPic('#e6f7ff', `${sGround()}${sEmo('🧒', 22, 84, 32)}${sEmo('👉', 42, 58, 14)}${sArrow('M48 46 Q62 26 76 40')}<path d="M72 34 L78 42 L68 44 Z" fill="#3db7a3"/>${sEmo('🛝', 78, 88, 34)}`),
   // Warte auf mich! Ein Kind laeuft vorne weg, das andere ruft hinterher und hebt die Hand.
   waitforme: sPic('#eaf8e4', `${sGround()}${sEmo('🏃‍♀️', 78, 86, 40, true)}${sEmo('🏃', 26, 88, 36, true)}${sBubble(4, 8, 36, 26, 22, '✋', 16)}${sArrow('M48 56 H58', '#9ccbe8')}${sArrow('M46 66 H56', '#9ccbe8')}`),
-  // Lass uns Freunde sein! Zwei Kinder, dazwischen ein grosses Herz und ein Handschlag.
-  friends: sPic('#fdeaf2', `${sGround()}${sEmo('🧒', 20, 84, 30)}${sEmo('👧', 80, 84, 30, true)}${sEmo('💛', 50, 44, 30)}${sEmo('🤝', 50, 80, 18)}`),
   // Bitte langsamer (sprechen)! Ein Kind redet ganz schnell (bla bla bla), das andere bittet mit der Schnecke um langsameres Sprechen.
   slower: sPic('#e6f7ff', `${sGround()}${sBubble(4, 6, 50, 22, 18, 'blablabla', 10)}${sEmo('🧒', 20, 86, 30)}${sArrow('M60 12 H70', '#9ccbe8')}${sArrow('M60 22 H66', '#9ccbe8')}${sEmo('👧', 78, 86, 32, true)}<path d="M58 34 H92 Q96 34 96 38 V58 Q96 62 92 62 H84 L78 70 L76 62 H58 Q54 62 54 58 V38 Q54 34 58 34 Z" fill="#fff" stroke="#3db7a3" stroke-width="2.5" stroke-linejoin="round"/>${sEmo('🐌', 75, 56, 20)}`),
-  // Ich bin dran! Ein Kind zeigt auf sich, ein Pfeil zeigt von oben auf das Kind, davor der Wuerfel.
-  myturn: sPic('#fff4d6', `${sGround()}${sEmo('🙋', 42, 86, 40)}${sArrow('M42 8 V22')}<path d="M34 20 L42 30 L50 20 Z" fill="#3db7a3"/>${sEmo('🎲', 78, 88, 20)}${sEmo('⭐', 76, 30, 16)}`),
-  // Stopp, bitte! Eine Hand vor einem Stoppschild.
-  stop: sPic('#ffe4e4', `${sEmo('🛑', 50, 72, 58)}${sEmo('✋', 76, 90, 26)}`),
-  // Hilf mir, bitte! Der Drachen haengt im Baum, das Kind kommt nicht dran.
-  helpme: sPic('#e6f7ff', `${sGround()}${sEmo('🌳', 68, 82, 56)}${sEmo('🪁', 76, 34, 18)}${sEmo('🙆', 24, 88, 28)}${sBubble(6, 10, 30, 22, 20, '🙏', 14)}`),
-  // Noch einmal! Rutsche mit einem grossen Kreis-Pfeil.
-  onemore: sPic('#eaf8e4', `${sGround()}${sEmo('🛝', 44, 88, 46)}${sArrow('M80 24 A16 16 0 1 1 64 12', '#f68b33')}<path d="M60 4 L70 12 L60 18 Z" fill="#f68b33"/><text x="72" y="34" font-size="14" font-weight="bold" fill="#f68b33" text-anchor="middle" font-family="Arial, sans-serif">1</text>`),
   // Das mag ich nicht. Ein unzufriedenes Gesicht mit Daumen nach unten.
   dontlike: sPic('#ffe4e4', `${sEmo('😖', 44, 66, 48)}${sEmo('👎', 78, 86, 26)}`),
-  // Schau mal! Ein Kind schlaegt ein Rad, grosse Augen schauen zu.
-  lookatme: sPic('#fff4d6', `${sGround()}${sEmo('🤸', 54, 84, 46)}${sEmo('👀', 20, 30, 22)}${sEmo('✨', 84, 28, 16)}`),
   // Entschuldigung! Ein Kind weint, das andere bringt ein geheiltes Herz.
   sorry: sPic('#fdeaf2', `${sGround()}${sEmo('😢', 74, 62, 30)}${sEmo('🧒', 24, 84, 32)}${sEmo('❤️‍🩹', 50, 40, 22)}`),
 });
@@ -364,23 +335,22 @@ function sayThen(text, minMs, then) {
 function showCard(id) {
   stopListening(); if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (id === 'home-card') markPlayable();
-  ['home-card', 'menu-card', 'sentences-card', 'scene-card', 'game-card', 'hunt-card', 'play-card', 'colors-level-card', 'colors-card', 'stats-card', 'finish-card'].forEach((card) => $(card).classList.toggle('hidden', card !== id));
+  ['home-card', 'menu-card', 'scene-card', 'game-card', 'hunt-card', 'play-card', 'colors-level-card', 'colors-card', 'stats-card', 'finish-card'].forEach((card) => $(card).classList.toggle('hidden', card !== id));
   document.querySelector('.game-shell').classList.toggle('wide', id === 'hunt-card');
 }
 // Welches Spiel zuletzt lief, damit "Nochmal" und "Haus" am Ende zum richtigen Ort fuehren.
 let mode = 'words';
 function showHome() { showCard('home-card'); }
 function showMenu() { showCard('menu-card'); }
-function showSentenceMenu() { showCard('sentences-card'); }
-// Zurueck zur passenden Themenwahl: First Words oder First Sentences.
-function showTopics() { if (mode === 'sentences') showSentenceMenu(); else showMenu(); }
+// Zurueck: First Words zur Themenwahl, First Sentences (keine Themen) zur Startseite.
+function showTopics() { if (mode === 'sentences') showHome(); else showMenu(); }
 const gameTitles = { words: 'First Words', bubbles: 'Bubbles', missing: "What's Missing?", pack: 'Pack It!' };
 // Nur First Words hat eine Themenwahl. Bubbles, What's Missing? und Pack It! starten direkt mit den gelernten
 // Woertern aus allen Themen und brauchen mindestens drei davon (drei Bilder pro Runde).
 const PLAY_MIN_WORDS = 3;
 function openGame(game, tile) {
   if (game === 'words') { showMenu(); return; }
-  if (game === 'sentences') { showSentenceMenu(); return; }
+  if (game === 'sentences') { chooseSentences('sentences'); return; }
   if (startPlay(game) === false) notLearnedYet(tile);
 }
 // Startseite: Spiele ausgrauen, fuer die noch nicht genug gelernte Woerter da sind. First Words geht immer.
@@ -405,7 +375,7 @@ function start(kind = 'words') { mode = kind; showCard('game-card'); deck = shuf
 function showRound() {
   if (!wordsRunning()) return;
   locked = false; misses = 0; const word = deck[round]; if (level === 2) showPicture($('picture'), word); else $('picture').textContent = '👂'; $('picture').setAttribute('aria-label', word.german);
-  $('round-label').textContent = `Runde ${round + 1} von ${totalRounds}`; $('progress-fill').style.width = `${((round + 1) / totalRounds) * 100}%`; $('feedback').textContent = '';
+  $('round-label').textContent = `Runde ${round + 1} von ${deck.length}`; $('progress-fill').style.width = `${((round + 1) / deck.length) * 100}%`; $('feedback').textContent = '';
   $('hint').textContent = isSentences() && level === 2 ? word.german : '';
   $('speak-button').classList.toggle('hidden', level !== 2); $('skip-button').classList.toggle('hidden', level !== 1); $('answers').classList.toggle('hidden', level === 2);
   if (level === 1) {
@@ -426,7 +396,7 @@ function reshuffleForLevel2() {
 }
 // Laeuft First Words noch? Nach dem Zurueck-Pfeil sollen spaete Ansagen nichts mehr weiterschalten.
 const wordsRunning = () => (mode === 'words' || mode === 'sentences') && !$('game-card').classList.contains('hidden');
-function next() { if (!wordsRunning()) return; round += 1; if (round === totalRounds) { if (level === 1) { level = 2; round = 0; reshuffleForLevel2(); sayThen(isSentences() ? 'Now look and say it.' : 'Now look and say the word.', 1700, showRound); } else finish(); } else showRound(); }
+function next() { if (!wordsRunning()) return; round += 1; if (round === deck.length) { if (level === 1) { level = 2; round = 0; reshuffleForLevel2(); sayThen(isSentences() ? 'Now look and say it.' : 'Now look and say the word.', 1700, showRound); } else finish(); } else showRound(); }
 // Pfeil oben rechts: Level 1 ueberspringen und gleich mit dem Sprechen (Level 2) anfangen.
 function skipToSpeaking() {
   if (!wordsRunning() || level !== 1 || locked) return;
@@ -551,12 +521,12 @@ const statGroups = [
   { key: 'mid', title: 'Getting there', test: (rate) => rate < .8 },
   { key: 'good', title: 'Got it', test: () => true },
 ];
-function themeName(key) { const tile = document.querySelector(`[data-theme="${key}"], [data-sentences="${key}"]`); return tile ? tile.getAttribute('aria-label').replace(/^Play /, '') : key; }
+function themeName(key) { const tile = document.querySelector(`[data-theme="${key}"]`); return tile ? tile.getAttribute('aria-label').replace(/^Play /, '') : key; }
 function showStats() {
   const select = $('stats-theme');
   if (!select.options.length) {
     select.append(new Option('All topics', 'all'), ...Object.keys(themes).map((key) => new Option(themeName(key), key)),
-      ...Object.keys(sentenceTopics).map((key) => new Option(`Sentences: ${themeName(key)}`, key)));
+      new Option('First Sentences', 'sentences'));
   }
   select.value = statsTheme;
   showCard('stats-card');
@@ -1982,8 +1952,7 @@ function unlockSpeech() {
 }
 ['touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, unlockSpeech, { capture: true, once: true }));
 $('game-back-button').addEventListener('click', showTopics);
-$('sentences-back-button').addEventListener('click', showHome);
-document.querySelectorAll('[data-sentences]').forEach((button) => button.addEventListener('click', () => chooseSentences(button.dataset.sentences))); $('skip-button').addEventListener('click', skipToSpeaking);
+ $('skip-button').addEventListener('click', skipToSpeaking);
 $('play-listen').addEventListener('click', repeatPlay);
 $('play-speak').addEventListener('click', listenForWord);
 document.querySelector('[data-open="hunt"]').addEventListener('click', (event) => { if (showScenes() === false) notLearnedYet(event.currentTarget); });
