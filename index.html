@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-title" content="Wort-Safari" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <!-- Ende Home-Bildschirm -->
-    <link rel="stylesheet" href="style.css?v=53" />
+    <link rel="stylesheet" href="style.css?v=54" />
   </head>
   <body>
     <main class="game-shell">
@@ -56,6 +56,20 @@
               <text x="140" y="96" font-size="14" text-anchor="middle">⭐</text>
             </svg>
             <span class="tile-label">First Words <span class="skills" title="Listening and Speaking" aria-label="Listening and Speaking"><span class="skill hear">👂</span><span class="skill talk">💬</span></span></span>
+          </button>
+          <button class="menu-choice" type="button" data-open="sentences" aria-label="Play First Sentences">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <defs><linearGradient id="sentences-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#c9ecfb"/></linearGradient></defs>
+              <rect width="160" height="120" fill="url(#sentences-sky)"/>
+              <rect y="98" width="160" height="22" fill="#9ed99a"/>
+              <path d="M10 10 H74 Q80 10 80 16 V40 Q80 46 74 46 H40 L30 58 L32 46 H10 Q4 46 4 40 V16 Q4 10 10 10Z" fill="#fff" stroke="#f68b33" stroke-width="3" stroke-linejoin="round"/>
+              <text x="42" y="35" font-size="15" font-weight="bold" fill="#f68b33" text-anchor="middle" font-family="Arial, sans-serif">Can I…?</text>
+              <path d="M90 22 H150 Q156 22 156 28 V50 Q156 56 150 56 H130 L124 68 L118 56 H90 Q84 56 84 50 V28 Q84 22 90 22Z" fill="#fff" stroke="#3db7a3" stroke-width="3" stroke-linejoin="round"/>
+              <text x="120" y="46" font-size="15" font-weight="bold" fill="#3db7a3" text-anchor="middle" font-family="Arial, sans-serif">Yes! ⚽</text>
+              <text x="34" y="110" font-size="46" text-anchor="middle">🙋</text>
+              <text x="122" y="110" font-size="42" text-anchor="middle" transform="translate(244 0) scale(-1 1)">👧</text>
+            </svg>
+            <span class="tile-label">First Sentences <span class="skills" title="Listening and Speaking" aria-label="Listening and Speaking"><span class="skill hear">👂</span><span class="skill talk">💬</span></span></span>
           </button>
           <button class="menu-choice" type="button" data-open="hunt" aria-label="Play Find It">
             <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
@@ -467,6 +481,38 @@
         </div>
       </section>
 
+      <!-- First Sentences: kurze Sätze zum Spielen mit anderen Kindern, aufgebaut wie First Words (Bilder in app.js unter sentenceTopics). -->
+      <section id="sentences-card" class="menu-card hidden" aria-label="Choose sentences">
+        <button id="sentences-back-button" class="back" type="button" aria-label="Back to all games">←</button>
+        <h1>First Sentences</h1>
+        <div class="menu-choices">
+          <button class="menu-choice" type="button" data-sentences="joinin" aria-label="Play Join In">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#e6f7ff"/>
+              <rect y="94" width="160" height="26" fill="#9ed99a"/>
+              <text x="36" y="104" font-size="50" text-anchor="middle">🙋</text>
+              <path d="M12 8 H52 Q58 8 58 14 V36 Q58 42 52 42 H34 L26 52 L28 42 H12 Q6 42 6 36 V14 Q6 8 12 8Z" fill="#fff" stroke="#f68b33" stroke-width="3" stroke-linejoin="round"/>
+              <text x="32" y="35" font-size="26" font-weight="bold" fill="#f68b33" text-anchor="middle" font-family="Arial, sans-serif">?</text>
+              <text x="96" y="100" font-size="34" text-anchor="middle">🧒</text>
+              <text x="136" y="100" font-size="34" text-anchor="middle" transform="translate(272 0) scale(-1 1)">👧</text>
+              <text x="116" y="112" font-size="16" text-anchor="middle">⚽</text>
+            </svg>
+            Join In
+          </button>
+          <button class="menu-choice" type="button" data-sentences="playtime" aria-label="Play Playtime">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#fff4d6"/>
+              <rect y="94" width="160" height="26" fill="#9ed99a"/>
+              <text x="44" y="108" font-size="56" text-anchor="middle">🛝</text>
+              <text x="108" y="104" font-size="46" text-anchor="middle">🤸</text>
+              <text x="140" y="34" font-size="22" text-anchor="middle">🎲</text>
+              <text x="24" y="30" font-size="20" text-anchor="middle">⭐</text>
+            </svg>
+            Playtime
+          </button>
+        </div>
+      </section>
+
       <section id="game-card" class="game-card hidden" aria-live="polite">
         <div class="game-head">
           <button id="game-back-button" class="back" type="button" aria-label="Back to topics">←</button>
@@ -476,6 +522,7 @@
         <p id="round-label" class="round-label">Runde 1 von 8</p>
         <div id="celebration" class="celebration" aria-hidden="true"></div>
         <div id="picture" class="picture" aria-label="Bild zum Wort">🐘</div>
+        <p id="hint" class="hint"></p>
         <button id="listen-button" class="listen" type="button" aria-label="Englisches Wort anhören">🔊</button>
         <p class="question" aria-hidden="true">👂 &nbsp; 👉 &nbsp; 🖼️</p>
         <div id="answers" class="answers"></div>
@@ -565,6 +612,6 @@
 
       <footer>Mit Liebe lernen · Sprich die Wörter ruhig laut nach!</footer>
     </main>
-    <script src="app.js?v=53"></script>
+    <script src="app.js?v=54"></script>
   </body>
 </html>
