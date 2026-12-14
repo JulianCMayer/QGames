@@ -213,6 +213,7 @@ const sentenceTopics = {
       { english: 'Wait for me!', german: 'Warte auf mich!', svg: 'waitforme', need: [['wait', 'weight', 'wade', 'weigh'], ['me', 'for']] },
       { english: 'Can you talk slower, please?', german: 'Kannst du bitte langsamer sprechen?', svg: 'slower', need: [['slow', 'flower', 'lower', 'slower', 'solo']] },
       { english: "I don't like that.", german: 'Das mag ich nicht.', svg: 'dontlike', need: [['don', 'do not', 'didn', 'no'], ['like', 'lie', 'light']] },
+      { english: 'I like that!', german: 'Das mag ich!', svg: 'like', need: [['like', 'lie', 'light', 'lick']], avoid: ['don', 'do not', 'didn', 'not'] },
       { english: "I'm sorry!", german: 'Entschuldigung!', svg: 'sorry', need: [['sorry', 'sorri', 'sari', 'sorrie', 'saudi']] },
     ],
   },
@@ -241,6 +242,8 @@ Object.assign(drawings, {
   slower: sPic('#e6f7ff', `${sGround()}${sBubble(4, 6, 50, 22, 18, 'blablabla', 10)}${sEmo('🧒', 20, 86, 30)}${sArrow('M60 12 H70', '#9ccbe8')}${sArrow('M60 22 H66', '#9ccbe8')}${sEmo('👧', 78, 86, 32, true)}<path d="M58 34 H92 Q96 34 96 38 V58 Q96 62 92 62 H84 L78 70 L76 62 H58 Q54 62 54 58 V38 Q54 34 58 34 Z" fill="#fff" stroke="#3db7a3" stroke-width="2.5" stroke-linejoin="round"/>${sEmo('🐌', 75, 56, 20)}`),
   // Das mag ich nicht. Ein unzufriedenes Gesicht mit Daumen nach unten.
   dontlike: sPic('#ffe4e4', `${sEmo('😖', 44, 66, 48)}${sEmo('👎', 78, 86, 26)}`),
+  // Das mag ich! Ein strahlendes Gesicht mit Daumen nach oben (Gegenstueck zu "I don't like that.").
+  like: sPic('#e3f6e0', `${sEmo('😍', 44, 66, 48)}${sEmo('👍', 78, 86, 26)}`),
   // Entschuldigung! Ein Kind weint, das andere bringt ein geheiltes Herz.
   sorry: sPic('#fdeaf2', `${sGround()}${sEmo('😢', 74, 62, 30)}${sEmo('🧒', 24, 84, 32)}${sEmo('❤️‍🩹', 50, 40, 22)}`),
 });
@@ -255,8 +258,9 @@ const MAX_MISSES = 3;
 // Die Spracherkennung schreibt manche Woerter wie gleich klingende andere Woerter (flower -> flour).
 // Bei Saetzen (need) muessen die wichtigsten Woerter vorkommen, jeweils als Wortanfang (sonst steckt "me" schon in "come").
 const heardWord = (heard, form) => new RegExp(`(^|[^a-z])${form}`).test(heard);
+// avoid: Woerter, die nicht vorkommen duerfen ("I like that!" darf nicht zu "I don't like that." passen).
 const matches = (heard, word) => (word.need
-  ? word.need.every((group) => group.some((form) => heardWord(heard, form)))
+  ? word.need.every((group) => group.some((form) => heardWord(heard, form))) && !(word.avoid || []).some((form) => heardWord(heard, form))
   : [word.english, ...(word.soundsLike || [])].some((form) => heard.includes(form)));
 const $ = (id) => document.getElementById(id);
 // Fisher-Yates: jede Reihenfolge ist gleich wahrscheinlich (sort mit Zufall laesst Eintraege oft nah am alten Platz).
