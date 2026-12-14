@@ -463,7 +463,7 @@ function showMicProblem(error) {
   let el = $('mic-problem');
   if (!el) { el = document.createElement('small'); el.id = 'mic-problem'; el.style.cssText = 'display:block;margin-top:6px;font-weight:normal'; document.querySelector('footer').append(el); }
   // iPhone/iPad, gestartet ueber das Symbol auf dem Home-Bildschirm: dort klappt Apples Spracherkennung oft nicht.
-  const homeScreen = navigator.standalone === true ? ' Tipp: Das Spiel direkt in der Safari-App öffnen, nicht über das Symbol auf dem Home-Bildschirm.' : '';
+  const homeScreen = navigator.standalone === true ? ' Tipp: Das Symbol löschen und neu anlegen, dabei „Als Web-App öffnen“ ausschalten. Oder das Spiel direkt in der Safari-App öffnen.' : '';
   el.textContent = error ? `🎙️ ${MIC_PROBLEMS[error] || `Mikrofon-Fehler: ${error}`}${homeScreen} Danach auf 🎙️ tippen.` : '';
 }
 const canListen = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
