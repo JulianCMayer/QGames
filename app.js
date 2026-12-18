@@ -138,7 +138,6 @@ const themes = {
       { english: 'chair', german: 'Stuhl', emoji: '🪑', soundsLike: ['share', 'cher', 'chare', 'char', 'cheer', 'chain', 'chia'] },
       { english: 'table', german: 'Tisch', emoji: '', svg: 'table', soundsLike: ['tabel', 'tablet'] },
       { english: 'lamp', german: 'Lampe', emoji: '', svg: 'lamp', soundsLike: ['lamb', 'lump', 'lamps'] },
-      { english: 'wardrobe', german: 'Kleiderschrank', emoji: '', svg: 'wardrobe', soundsLike: ['war drobe', 'word robe', 'wardrop', 'robe', 'wardrobes'] },
       { english: 'shelf', german: 'Regal', emoji: '', svg: 'shelf', soundsLike: ['shelves', 'self', 'shell', 'shelve'] },
       { english: 'pillow', german: 'Kissen', emoji: '', svg: 'pillow', soundsLike: ['pillows', 'pilo', 'billow', 'pillar'] },
       { english: 'mirror', german: 'Spiegel', emoji: '🪞', soundsLike: ['mirrors', 'mira', 'mirra', 'miller'] },
@@ -177,8 +176,6 @@ const drawings = {
   igloo: '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><ellipse cx="50" cy="88" rx="48" ry="8" fill="#e8f4fb"/><path d="M8 86 Q8 26 50 26 Q92 26 92 86 Z" fill="#fff" stroke="#9cc8e3" stroke-width="3"/><g fill="none" stroke="#9cc8e3" stroke-width="2.5"><path d="M10 72 H90 M13 58 H87 M20 44 H80 M33 32 H67"/><path d="M30 86 V72 M70 86 V72 M22 72 V58 M48 72 V58 M78 72 V58 M35 58 V44 M62 58 V44 M50 44 V32"/></g><path d="M36 86 V72 Q36 58 50 58 Q64 58 64 72 V86 Z" fill="#9cc8e3"/><path d="M41 86 V73 Q41 64 50 64 Q59 64 59 73 V86 Z" fill="#2c4a63"/></svg>',
   // Tischlampe mit leuchtendem Schirm.
   lamp: '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><path d="M50 50 L18 82 H82 Z" fill="#fff3b0" opacity=".55"/><path d="M30 12 H70 L82 46 H18 Z" fill="#f68b33"/><path d="M30 12 H70 L72 18 H28 Z" fill="#f9a85c"/><rect x="46" y="46" width="8" height="38" rx="3" fill="#8a6a4a"/><ellipse cx="50" cy="88" rx="22" ry="6" fill="#6b4f37"/><rect x="28" y="82" width="44" height="6" rx="3" fill="#8a6a4a"/><circle cx="50" cy="50" r="5" fill="#ffd66b"/></svg>',
-  // Kleiderschrank mit zwei Tueren und Knaeufen.
-  wardrobe: '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><rect x="16" y="6" width="68" height="8" rx="2" fill="#99602f"/><rect x="20" y="12" width="60" height="76" rx="3" fill="#c58a4f"/><rect x="25" y="17" width="23" height="66" rx="2" fill="#d8a06a" stroke="#99602f" stroke-width="2"/><rect x="52" y="17" width="23" height="66" rx="2" fill="#d8a06a" stroke="#99602f" stroke-width="2"/><circle cx="44" cy="52" r="2.8" fill="#ffd66b" stroke="#99602f"/><circle cx="56" cy="52" r="2.8" fill="#ffd66b" stroke="#99602f"/><rect x="22" y="88" width="7" height="8" rx="2" fill="#7a4b28"/><rect x="71" y="88" width="7" height="8" rx="2" fill="#7a4b28"/></svg>',
   // Regal mit bunten Buechern und einer Pflanze.
   shelf: '<svg viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><rect x="12" y="8" width="76" height="86" rx="3" fill="#99602f"/><rect x="17" y="13" width="66" height="76" fill="#f3e2c7"/><rect x="17" y="36" width="66" height="5" fill="#99602f"/><rect x="17" y="62" width="66" height="5" fill="#99602f"/><rect x="20" y="16" width="7" height="20" fill="#e4574f"/><rect x="28" y="19" width="6" height="17" fill="#3db7a3"/><rect x="35" y="17" width="8" height="19" fill="#5aa0d8"/><rect x="44" y="21" width="6" height="15" fill="#ffd66b"/><text x="70" y="35" font-size="18" text-anchor="middle">🪴</text><rect x="20" y="45" width="8" height="17" fill="#9b6bd6"/><path d="M30 62 L38 44 L44 47 L36 62 Z" fill="#f68b33"/><rect x="58" y="44" width="7" height="18" fill="#3db7a3"/><rect x="66" y="47" width="6" height="15" fill="#e4574f"/><rect x="73" y="45" width="7" height="17" fill="#ffd66b"/><rect x="22" y="72" width="22" height="17" rx="2" fill="#5aa0d8"/><rect x="50" y="70" width="7" height="19" fill="#f68b33"/><rect x="58" y="73" width="6" height="16" fill="#9b6bd6"/><rect x="65" y="71" width="8" height="18" fill="#e4574f"/></svg>',
   // Sofa ohne Lampe daneben (das Emoji zeigt eine Lampe, die mit "lamp" verwechselt werden koennte).
@@ -357,7 +354,7 @@ function showHome() { showCard('home-card'); }
 function showMenu() { showCard('menu-card'); }
 // Zurueck: First Words zur Themenwahl, First Sentences (keine Themen) zur Startseite.
 function showTopics() { if (mode === 'sentences') showHome(); else showMenu(); }
-const gameTitles = { words: 'First Words', bubbles: 'Bubbles', missing: "What's Missing?", pack: 'Pack It!' };
+const gameTitles = { words: 'First Words', bubbles: 'Bubbles', missing: "What's Missing?", pack: 'Pack It!', match: 'Match It!' };
 // Nur First Words hat eine Themenwahl. Bubbles, What's Missing? und Pack It! starten direkt mit den gelernten
 // Woertern aus allen Themen und brauchen mindestens drei davon (drei Bilder pro Runde).
 const PLAY_MIN_WORDS = 3;
@@ -371,6 +368,7 @@ function playable(game) {
   if (game === 'words' || game === 'sentences' || game === 'colors') return true;
   if (game === 'hunt') return Object.keys(scenes).some((key) => sceneKnown(key) > 0);
   const pool = knownWords(uniqueWords);
+  if (game === 'match') return matchSetup(pool).deck.length >= PLAY_MIN_WORDS;
   return (game === 'pack' ? packSetup(pool).items : pool).length >= PLAY_MIN_WORDS;
 }
 function markPlayable() {
@@ -1134,7 +1132,7 @@ const scenes = {
       // Dachboden
       { word: 'hat', x: 319, y: 125, size: 18 }, { word: 'skateboard', x: 404, y: 151, size: 22 }, { word: 'cheese', x: 474, y: 153, size: 13 },
       // Schlafzimmer
-      { word: 'wardrobe', x: 165, y: 260, size: 56 }, { word: 'window', x: 222, y: 210, size: 24 }, { word: 'bed', x: 231, y: 270, size: 40 },
+      { word: 'window', x: 222, y: 210, size: 24 }, { word: 'bed', x: 231, y: 270, size: 40 },
       { word: 'lamp', x: 273, y: 259, size: 22 },
       // Kinderzimmer mit Teeparty
       { word: 'teddy', x: 346, y: 271, size: 24 }, { word: 'teapot', x: 378, y: 277, size: 18 }, { word: 'cup', x: 404, y: 281, size: 14 },
@@ -1645,9 +1643,11 @@ function startPlay(game) {
   const pool = knownWords(uniqueWords);
   if (pool.length < PLAY_MIN_WORDS) return false;
   let items = pool, containers = [];
+  let deck = null, anchors = [];
   if (game === 'pack') ({ items, containers } = packSetup(pool));
-  if (items.length < PLAY_MIN_WORDS) return false;
-  play = { game, pool: items, deck: playDeck(items), round: 0, misses: 0, busy: false, containers, packed: new Map(containers.map((c) => [c, []])) };
+  if (game === 'match') ({ deck, anchors } = matchSetup(pool));
+  if ((deck || items).length < PLAY_MIN_WORDS) return false;
+  play = { game, pool: items, deck: deck || playDeck(items), anchors, round: 0, misses: 0, busy: false, containers, packed: new Map(containers.map((c) => [c, []])) };
   score = 0; $('score').textContent = score;
   $('play-title').textContent = gameTitles[game];
   $('play-card').dataset.game = game;
@@ -1764,11 +1764,82 @@ function missingMissed(game) {
   listenAfter(say(game.misses === 1 ? 'Try again! What is missing?' : `Listen: ${game.word.english}. What is missing?`));
 }
 
+// Match It!: Oben steht ein Bild, daneben ein Fragezeichen. Das Kind sagt, welches der drei Bilder darunter dazu
+// gehoert ("What goes with the spoon?" - "soup"). Antippen geht immer auch, das ist der Ausweg, wenn das Mikrofon
+// nicht klappt (z. B. auf dem iPad im Vollbild-Modus). Nur Paare, bei denen das Kind beide Woerter schon gelernt hat.
+// Jedes Paar geht in beide Richtungen: aus "spoon, soup" wird "spoon -> soup" oder "soup -> spoon".
+const MATCH_PAIRS = [
+  ['spoon', 'soup'], ['cup', 'milk'], ['plate', 'pizza'], ['teapot', 'cup'], ['bread', 'cheese'], ['bread', 'honey'],
+  ['cookie', 'milk'], ['cupcake', 'sprinkles'], ['cake', 'strawberry'], ['ice cream', 'cone'], ['apple', 'tree'],
+  ['banana', 'monkey'], ['carrot', 'snowman'], ['snowman', 'scarf'], ['gloves', 'scarf'], ['reindeer', 'sled'],
+  ['penguin', 'fish'], ['seal', 'fish'], ['polar bear', 'igloo'], ['turtle', 'shell'], ['crab', 'shell'],
+  ['whale', 'wave'], ['dolphin', 'wave'], ['coconut', 'palm tree'], ['pillow', 'bed'], ['lamp', 'table'],
+  ['chair', 'table'], ['sofa', 'pillow'], ['shop', 'money'], ['shop', 'bag'], ['zookeeper', 'petting zoo'],
+  ['train', 'ticket'], ['sun', 'flower'], ['bath', 'bubbles'],
+];
+function matchSetup(pool) {
+  const by = (english) => pool.find((word) => word.english === english);
+  const pairs = MATCH_PAIRS.map(([a, b]) => [by(a), by(b)]).filter(([a, b]) => a && b);
+  if (pairs.length < PLAY_MIN_WORDS) return { deck: [], anchors: [] };
+  const deck = [], anchors = [];
+  let queue = [];
+  while (deck.length < totalRounds) {
+    if (!queue.length) queue = shuffle(pairs);
+    const i = queue.findIndex(([a, b]) => !anchors.length || (a !== anchors[anchors.length - 1] && b !== anchors[anchors.length - 1] && a !== deck[deck.length - 1]));
+    const [x, y] = queue.splice(Math.max(i, 0), 1)[0];
+    const flip = Math.random() < .5;
+    anchors.push(flip ? y : x); deck.push(flip ? x : y);
+  }
+  return { deck, anchors };
+}
+const matchSay = (game) => say(`What goes with the ${game.anchors[game.round].english}?`);
+// say() haelt das Zuhoeren an. Nach jeder Ansage mitten in der Runde (Wort vorlesen, falsches Bild) wieder zuhoeren.
+function matchTalk(game, text) { const speech = say(text); if (canListen && !game.busy) listenAfter(speech); return speech; }
+function matchRound(game, word) {
+  const anchor = game.anchors[game.round];
+  // Falsche Antworten: gelernte Woerter, die nicht zum Bild oben passen.
+  const partners = MATCH_PAIRS.filter((pair) => pair.includes(anchor.english)).flat();
+  const wrong = shuffle(game.pool.filter((item) => item !== word && item !== anchor && !partners.includes(item.english))).slice(0, 2);
+  const top = document.createElement('div'); top.className = 'match-top';
+  const left = pictureButton(anchor, 'missing-slot'); left.addEventListener('click', () => { if (!game.busy) matchTalk(game, anchor.english); });
+  const plus = document.createElement('span'); plus.className = 'match-plus'; plus.textContent = '+';
+  const slot = document.createElement('div'); slot.className = 'missing-slot empty match-slot';
+  slot.innerHTML = '<span class="pic">❓</span>'; game.slot = slot;
+  top.append(left, plus, slot);
+  const choices = document.createElement('div'); choices.className = 'answers match-choices';
+  choices.append(...shuffle([word, ...wrong]).map((item) => {
+    const b = pictureButton(item, 'answer');
+    b.addEventListener('click', () => {
+      if (game.busy) return;
+      if (item === word) { b.classList.add('correct'); matchFound(game, true); return; }
+      wiggle(b);
+      if (playMiss(game)) matchFound(game, false); else matchTalk(game, `That is the ${item.english}. What goes with the ${anchor.english}?`);
+    });
+    return b;
+  }));
+  $('play-stage').replaceChildren(top, choices);
+  if (canListen) {
+    $('play-speak').classList.remove('hidden');
+    hear = { word, button: $('play-speak'), feedback: $('play-feedback'), active: () => playing(game) && !game.busy, hit: () => matchFound(game, true), miss: () => matchMissed(game), ignore: [anchor.english] };
+    listenAfter(matchSay(game));
+  } else matchSay(game);
+}
+function matchFound(game, found) {
+  game.busy = true; pauseListening();
+  const slot = game.slot; slot.classList.remove('empty'); slot.firstElementChild.replaceChildren(); showPicture(slot.firstElementChild, game.word); slot.setAttribute('aria-label', game.word.english); hop(slot);
+  $('play-speak').classList.add('hidden');
+  if (found) playWin(game, game.word); else playGiveUp(game, `${game.anchors[game.round].english} and ${game.word.english} go together!`);
+}
+function matchMissed(game) {
+  if (playMiss(game)) { matchFound(game, false); return; }
+  listenAfter(say(game.misses === 1 ? `Try again! What goes with the ${game.anchors[game.round].english}?` : `Listen: ${game.word.english}. What goes with the ${game.anchors[game.round].english}?`));
+}
+
 // Pack It!: Drei Bilder liegen oben, unten stehen ein bis drei Behaelter. Das Kind zieht das gesuchte Bild
 // in den genannten Behaelter ("Put the apple in the cart!"). Behaelter sind gelernte Woerter aus PACK_CONTAINERS;
 // kennt das Kind mehrere, stehen bis zu drei da, damit es auch beim Behaelter genau hinhoeren muss. Ohne
 // gelernten Behaelter ist das Spiel gesperrt. Kurz antippen sagt das Wort. Eingepacktes bleibt fuer alle Runden im Behaelter.
-const PACK_CONTAINERS = ['basket', 'cart', 'bag', 'bucket', 'plate', 'wardrobe', 'shelf'];
+const PACK_CONTAINERS = ['basket', 'cart', 'bag', 'bucket', 'plate', 'shelf'];
 function packSetup(pool) {
   let containers = shuffle(pool.filter((word) => PACK_CONTAINERS.includes(word.english))).slice(0, 3);
   const rest = () => pool.filter((word) => !containers.includes(word));
@@ -2000,12 +2071,13 @@ function placeColor(i, c) {
   }
 }
 
-const playGames = { bubbles: { round: bubbleRound }, missing: { round: missingRound }, pack: { round: packRound } };
+const playGames = { bubbles: { round: bubbleRound }, missing: { round: missingRound }, pack: { round: packRound }, match: { round: matchRound } };
 function repeatPlay() {
   if (!play || play.busy) return;
   const word = play.word;
   if (play.game === 'bubbles') say(`Pop the ${word.english}!`);
   else if (play.game === 'pack') say(packSay(play));
+  else if (play.game === 'match') { const ask = matchSay(play); if (canListen) listenAfter(ask); }
   else if (canListen) listenAfter(say('What is missing?')); else say('What is missing?');
 }
 $('listen-button').addEventListener('click', () => { if (level === 1) say(findText(deck[round], false)); else if (!locked) listenAfter(say(sayText(deck[round]))); });
@@ -2013,7 +2085,7 @@ $('speak-button').addEventListener('click', listenForWord);
 $('again-button').addEventListener('click', () => { if (mode === 'colors') startColors(); else if (mode === 'hunt') { if (startHunt() === false && showScenes() === false) showHome(); } else if (mode === 'words' || mode === 'sentences') start(mode); else if (startPlay(mode) === false) showHome(); });
 $('menu-button').addEventListener('click', () => { if (mode === 'colors') showColorLevels(); else if (mode === 'words' || mode === 'sentences') showTopics(); else if (mode !== 'hunt' || showScenes() === false) showHome(); });
 $('back-button').addEventListener('click', showHome);
-['words', 'sentences', 'bubbles', 'missing', 'pack'].forEach((game) => document.querySelector(`[data-open="${game}"]`).addEventListener('click', (event) => openGame(game, event.currentTarget)));
+['words', 'sentences', 'bubbles', 'missing', 'pack', 'match'].forEach((game) => document.querySelector(`[data-open="${game}"]`).addEventListener('click', (event) => openGame(game, event.currentTarget)));
 $('play-back-button').addEventListener('click', showHome);
 $('narrator').addEventListener('click', () => { if (!window.claudeVoiceActive) { nextVoice(); showBrowserVoice(); } say('Hello! I will read to you.'); });
 // iPad und iPhone spielen Sprache erst ab, wenn beim ersten Tippen schon einmal etwas gesprochen wurde.
