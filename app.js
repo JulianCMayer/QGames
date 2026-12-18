@@ -458,6 +458,13 @@ const MIC_PROBLEMS = {
   'network': 'Spracherkennung braucht Internet. Bitte Verbindung prüfen.',
   'language-not-supported': 'Dieses Gerät erkennt kein Englisch. Bitte Englisch als Diktiersprache hinzufügen.',
 };
+// iPhone/iPad im Vollbild-Modus (gestartet ueber ein Symbol, das als Web-App angelegt wurde): Gleich beim Start
+// unten einen Hinweis zeigen, denn dort klappt Apples Spracherkennung oft nicht.
+if (navigator.standalone === true) {
+  const note = document.createElement('small'); note.id = 'standalone-note'; note.style.cssText = 'display:block;margin-top:6px;font-weight:normal';
+  note.textContent = '🎙️ Das Spiel läuft im Vollbild-Modus. Hier klappt die Spracherkennung auf dem iPhone oft nicht. Besser direkt in der Safari-App öffnen.';
+  document.querySelector('footer')?.append(note);
+}
 function showMicProblem(error) {
   if ($('mic-status')) return; // Claude-Artefakt: dort zeigt claude-voice.js den Mikrofon-Zustand selbst.
   let el = $('mic-problem');
