@@ -223,13 +223,11 @@ body:has(.game-shell.wide) { padding: 10px; }
 .talk-line { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; animation: pop-in .3s ease-out; }
 .talk-line.you { align-self: flex-end; flex-direction: row-reverse; }
 .talk-who { flex: none; font-size: 2.4rem; line-height: 1; }
-.talk-bubble { padding: 8px 14px; border: 3px solid var(--yellow); border-radius: 18px; background: #fff; font-size: clamp(1.1rem, 4vw, 1.5rem); line-height: 1.2; }
-.talk-bubble small { display: block; margin-top: 2px; font-size: .62em; font-weight: 400; opacity: .65; }
+.talk-bubble { padding: 4px 14px; font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1.15; cursor: pointer; border: 3px solid var(--yellow); border-radius: 18px; background: #fff; }
 .talk-line.you .talk-bubble { border-color: var(--teal); background: #e3f6f2; }
 @keyframes pop-in { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 .talk-choices { margin-top: 12px; min-height: 120px; }
-.answer.talk-option { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 120px; padding: 8px 4px; font-size: 3rem; }
-.answer.talk-option small { font-size: .3em; line-height: 1.15; font-weight: 700; }
+.answer.talk-option { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 120px; padding: 8px 4px; font-size: clamp(2.6rem, 9vw, 3.8rem); }
 /* What's Missing?: drei Bilder, darueber ein Vorhang. */
 .missing-box { position: relative; padding: 10px; }
 .missing-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
