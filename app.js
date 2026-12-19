@@ -222,42 +222,44 @@ const sentenceTopics = {
 // Let's Talk!: eine ganze kleine Unterhaltung. Eine Figur sagt einen kurzen Satz, das Kind hoert zu und
 // waehlt aus drei Antworten die, die passt. Die Antwort wird vorgelesen, und die Unterhaltung waechst als
 // Sprechblasen-Verlauf auf dem Bildschirm. Jede Runde ist ein Gespraech mit fuenf bis sechs Saetzen.
-// Pro Zug: exchange(Satz der Figur, Uebersetzung, richtige Antwort, falsche Antwort, falsche Antwort).
+// Pro Zug: exchange(Satz der Figur, Uebersetzung (nur fuer Eltern/Statistik), richtige Antwort, falsche Antwort, falsche Antwort).
 // Jede Antwort ist [Englisch, Deutsch, Emoji]. Falsche Antworten passen bewusst gar nicht, damit es nur eine richtige gibt.
 // Die Saetze stehen nicht in `themes` und nicht in `sentenceTopics`, damit andere Spiele sie nicht als Woerter benutzen.
 const talkReply = ([english, german, emoji], right) => ({ english, german, emoji, right });
-const exchange = (say, german, right, ...wrong) => ({ say, german, replies: [talkReply(right, true), ...wrong.map((reply) => talkReply(reply, false))] });
+// Das Kind kann noch nicht lesen: Figur und Antworten erscheinen nur als Emoji-Bilder (Schrift bleibt nur fuer Vorlesegeraete im aria-label).
+const talkSayPics = {"Hello!": "👋😀", "What's your name?": "❓🏷️", "How are you?": "❓😊", "Do you want to play?": "⚽❓", "Let's play catch!": "🥎", "I have to go now. Bye!": "🏠👋", "Hello! What do you want?": "🍦❓", "Chocolate or strawberry?": "🍫🍓", "A cone or a cup?": "🍦🥤", "Here you go!": "🤲🍦", "Enjoy your ice cream!": "😋🍦", "Can I play too?": "🙋⚽", "What are we playing?": "🎲❓", "You hide. I count. 1, 2, 3…": "🙈🔢", "Found you! Ouch! I fell down!": "😣🩹", "Yes, I'm OK. Thank you!": "😊👍", "It is late. Bye!": "🌙👋"};
+const exchange = (say, german, right, ...wrong) => ({ say, german, pic: talkSayPics[say], replies: [talkReply(right, true), ...wrong.map((reply) => talkReply(reply, false))] });
 const talkScenes = [
   {
     key: 'friend', title: 'New Friend', who: '👧',
     turns: [
-      exchange('Hello!', 'Hallo!', ['Hello!', 'Hallo!', '👋'], ['Goodbye!', 'Auf Wiedersehen!', '🚪'], ['Thank you!', 'Danke!', '🙏']),
-      exchange("What's your name?", 'Wie heißt du?', ['My name is Sam.', 'Ich heiße Sam.', '🏷️'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️'], ['Strawberry, please.', 'Erdbeere, bitte.', '🍓']),
-      exchange('How are you?', 'Wie geht es dir?', ["I'm fine, thank you!", 'Mir geht es gut, danke!', '😊'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️'], ['Bye! See you!', 'Tschüss! Bis bald!', '👋']),
-      exchange('Do you want to play?', 'Willst du spielen?', ['Yes, please!', 'Ja, gerne!', '🙌'], ["I'm sorry.", 'Entschuldigung.', '😢'], ['Good night!', 'Gute Nacht!', '🌙']),
-      exchange("Let's play catch!", 'Lass uns Fangen spielen!', ["OK! Let's go!", 'OK! Los geht’s!', '🏃'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️'], ['Good night!', 'Gute Nacht!', '🌙']),
-      exchange('I have to go now. Bye!', 'Ich muss jetzt gehen. Tschüss!', ['Bye! See you!', 'Tschüss! Bis bald!', '👋'], ["What's your name?", 'Wie heißt du?', '🏷️'], ['Yes, please!', 'Ja, gerne!', '🙌']),
+      exchange('Hello!', 'Hallo!', ['Hello!', 'Hallo!', '👋😀'], ['Goodbye!', 'Auf Wiedersehen!', '🚪'], ['Thank you!', 'Danke!', '🙏']),
+      exchange("What's your name?", 'Wie heißt du?', ['My name is Sam.', 'Ich heiße Sam.', '🏷️🧒'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️😋'], ['Strawberry, please.', 'Erdbeere, bitte.', '🍓']),
+      exchange('How are you?', 'Wie geht es dir?', ["I'm fine, thank you!", 'Mir geht es gut, danke!', '😊👍'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️🧒'], ['Bye! See you!', 'Tschüss! Bis bald!', '👋🌇']),
+      exchange('Do you want to play?', 'Willst du spielen?', ['Yes, please!', 'Ja, gerne!', '👍'], ["I'm sorry.", 'Entschuldigung.', '😢'], ['Good night!', 'Gute Nacht!', '🌙😴']),
+      exchange("Let's play catch!", 'Lass uns Fangen spielen!', ["OK! Let's go!", 'OK! Los geht’s!', '🏃💨'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️😋'], ['Good night!', 'Gute Nacht!', '🌙😴']),
+      exchange('I have to go now. Bye!', 'Ich muss jetzt gehen. Tschüss!', ['Bye! See you!', 'Tschüss! Bis bald!', '👋🌇'], ["What's your name?", 'Wie heißt du?', '❓🏷️'], ['Yes, please!', 'Ja, gerne!', '👍']),
     ],
   },
   {
     key: 'icecream', title: 'Ice Cream Shop', who: '🧑‍🍳',
     turns: [
-      exchange('Hello! What do you want?', 'Hallo! Was möchtest du?', ['Ice cream, please.', 'Ein Eis, bitte.', '🍦'], ["I'm sorry.", 'Entschuldigung.', '😢'], ['Good night!', 'Gute Nacht!', '🌙']),
-      exchange('Chocolate or strawberry?', 'Schokolade oder Erdbeere?', ['Strawberry, please.', 'Erdbeere, bitte.', '🍓'], ['Yes, please!', 'Ja, gerne!', '🙌'], ['Hello!', 'Hallo!', '👋']),
-      exchange('A cone or a cup?', 'In der Waffel oder im Becher?', ['A cone, please.', 'In der Waffel, bitte.', '🍦'], ["I'm five.", 'Ich bin fünf.', '🖐️'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️']),
-      exchange('Here you go!', 'Bitte sehr!', ['Thank you!', 'Danke!', '🙏'], ['Hello!', 'Hallo!', '👋'], ["I'm sorry.", 'Entschuldigung.', '😢']),
-      exchange('Enjoy your ice cream!', 'Lass es dir schmecken!', ['Thank you! Bye!', 'Danke! Tschüss!', '👋'], ["What's your name?", 'Wie heißt du?', '🏷️'], ["Let's play catch!", 'Lass uns Fangen spielen!', '🏃']),
+      exchange('Hello! What do you want?', 'Hallo! Was möchtest du?', ['Ice cream, please.', 'Ein Eis, bitte.', '🍦'], ["I'm sorry.", 'Entschuldigung.', '😢'], ['Good night!', 'Gute Nacht!', '🌙😴']),
+      exchange('Chocolate or strawberry?', 'Schokolade oder Erdbeere?', ['Strawberry, please.', 'Erdbeere, bitte.', '🍓'], ['Yes, please!', 'Ja, gerne!', '👍'], ['Hello!', 'Hallo!', '👋😀']),
+      exchange('A cone or a cup?', 'In der Waffel oder im Becher?', ['A cone, please.', 'In der Waffel, bitte.', '🍦'], ["I'm five.", 'Ich bin fünf.', '🖐️'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️🧒']),
+      exchange('Here you go!', 'Bitte sehr!', ['Thank you!', 'Danke!', '🙏'], ['Hello!', 'Hallo!', '👋😀'], ["I'm sorry.", 'Entschuldigung.', '😢']),
+      exchange('Enjoy your ice cream!', 'Lass es dir schmecken!', ['Thank you! Bye!', 'Danke! Tschüss!', '🙏👋'], ["What's your name?", 'Wie heißt du?', '❓🏷️'], ["Let's play catch!", 'Lass uns Fangen spielen!', '🥎']),
     ],
   },
   {
     key: 'hide', title: 'Playing Together', who: '🧒',
     turns: [
-      exchange('Can I play too?', 'Darf ich mitmachen?', ['Yes! Come with me!', 'Ja! Komm mit!', '🙌'], ['Good night!', 'Gute Nacht!', '🌙'], ['Strawberry, please.', 'Erdbeere, bitte.', '🍓']),
-      exchange('What are we playing?', 'Was spielen wir?', ["Let's play hide and seek!", 'Lass uns Verstecken spielen!', '🙈'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️'], ['A cone, please.', 'In der Waffel, bitte.', '🍦']),
-      exchange('You hide. I count. 1, 2, 3…', 'Du versteckst dich. Ich zähle. 1, 2, 3…', ['OK! Wait for me!', 'OK! Warte auf mich!', '🌳'], ['Hello!', 'Hallo!', '👋'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️']),
-      exchange('Found you! Ouch! I fell down!', 'Gefunden! Aua! Ich bin hingefallen!', ['Are you OK?', 'Ist alles gut?', '🤕'], ['I like that!', 'Das mag ich!', '😍'], ['Good night!', 'Gute Nacht!', '🌙']),
-      exchange("Yes, I'm OK. Thank you!", 'Ja, alles gut. Danke!', ["You're welcome!", 'Gern geschehen!', '🤗'], ['Hello!', 'Hallo!', '👋'], ['Ice cream, please.', 'Ein Eis, bitte.', '🍦']),
-      exchange('It is late. Bye!', 'Es ist spät. Tschüss!', ['Bye! See you!', 'Tschüss! Bis bald!', '👋'], ["What's your name?", 'Wie heißt du?', '🏷️'], ['Yes, please!', 'Ja, gerne!', '🙌']),
+      exchange('Can I play too?', 'Darf ich mitmachen?', ['Yes! Come with me!', 'Ja! Komm mit!', '🙌👉'], ['Good night!', 'Gute Nacht!', '🌙😴'], ['Strawberry, please.', 'Erdbeere, bitte.', '🍓']),
+      exchange('What are we playing?', 'Was spielen wir?', ["Let's play hide and seek!", 'Lass uns Verstecken spielen!', '🙈'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️🧒'], ['A cone, please.', 'In der Waffel, bitte.', '🍦']),
+      exchange('You hide. I count. 1, 2, 3…', 'Du versteckst dich. Ich zähle. 1, 2, 3…', ['OK! Wait for me!', 'OK! Warte auf mich!', '⏳'], ['Hello!', 'Hallo!', '👋😀'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️😋']),
+      exchange('Found you! Ouch! I fell down!', 'Gefunden! Aua! Ich bin hingefallen!', ['Are you OK?', 'Ist alles gut?', '🤕❓'], ['I like that!', 'Das mag ich!', '😍'], ['Good night!', 'Gute Nacht!', '🌙😴']),
+      exchange("Yes, I'm OK. Thank you!", 'Ja, alles gut. Danke!', ["You're welcome!", 'Gern geschehen!', '🤗'], ['Hello!', 'Hallo!', '👋😀'], ['Ice cream, please.', 'Ein Eis, bitte.', '🍦']),
+      exchange('It is late. Bye!', 'Es ist spät. Tschüss!', ['Bye! See you!', 'Tschüss! Bis bald!', '👋🌇'], ["What's your name?", 'Wie heißt du?', '❓🏷️'], ['Yes, please!', 'Ja, gerne!', '👍']),
     ],
   },
 ];
@@ -1887,15 +1889,14 @@ function matchMissed(game) {
 // (play-card). Der Verlauf aller Sprechblasen bleibt stehen, so entsteht Satz fuer Satz ein ganzes Gespraech.
 // Nach drei falschen Antworten zeigt das Spiel die richtige (ohne Stern). Die Reihenfolge der Gespraeche wechselt reihum.
 const TALK_KEY = 'qsgame-talk-next';
-function talkLine(who, text, german, you) {
+function talkLine(who, pic, label, you) {
   const line = document.createElement('div'); line.className = `talk-line${you ? ' you' : ''}`;
   const face = document.createElement('span'); face.className = 'talk-who'; face.textContent = who; face.setAttribute('aria-hidden', 'true');
   const bubble = document.createElement('div'); bubble.className = 'talk-bubble';
-  const main = document.createElement('b'); main.textContent = text;
-  const small = document.createElement('small'); small.textContent = german;
-  bubble.append(main, small); line.append(face, bubble);
+  bubble.textContent = pic; bubble.setAttribute('aria-label', label);
+  line.append(face, bubble);
   const log = $('talk-log'); log.append(line); log.scrollTop = log.scrollHeight;
-  return line;
+  return bubble;
 }
 function startTalk() {
   mode = 'talk';
@@ -1918,7 +1919,7 @@ function talkTurn(game) {
   game.turn = turn; game.misses = 0; game.busy = true;
   $('play-feedback').textContent = '';
   $('play-progress').style.width = `${((game.round + 1) / game.scene.turns.length) * 100}%`;
-  talkLine(game.scene.who, turn.say, turn.german, false);
+  talkLine(game.scene.who, turn.pic, turn.german, false).addEventListener('click', () => { if (!game.busy && game.turn === turn) say(turn.say); });
   $('talk-choices').replaceChildren();
   // Die Antworten erscheinen erst, wenn die Figur ausgesprochen hat.
   Promise.race([say(turn.say), wait(6000)]).then(() => {
@@ -1926,8 +1927,7 @@ function talkTurn(game) {
     $('talk-choices').replaceChildren(...shuffle(turn.replies).map((reply) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'answer talk-option';
       const pic = document.createElement('span'); pic.className = 'pic'; pic.textContent = reply.emoji;
-      const label = document.createElement('small'); label.textContent = reply.german;
-      b.append(pic, label); b.setAttribute('aria-label', reply.german);
+      b.append(pic); b.setAttribute('aria-label', reply.german);
       b.addEventListener('click', () => talkChoose(game, reply, b));
       return b;
     }));
@@ -1944,7 +1944,7 @@ function talkChoose(game, reply, button) {
       const right = [...$('talk-choices').children].find((b) => b.getAttribute('aria-label') === turn.replies[0].german);
       if (right) right.classList.add('correct');
       $('talk-choices').querySelectorAll('button').forEach((b) => b.disabled = true);
-      talkLine('🧒', turn.replies[0].english, turn.replies[0].german, true);
+      talkLine('🧒', turn.replies[0].emoji, turn.replies[0].german, true);
       sayThen(`Listen. ${turn.replies[0].english}`, 1800, () => talkNext(game));
       return;
     }
@@ -1956,7 +1956,7 @@ function talkChoose(game, reply, button) {
   $('talk-choices').querySelectorAll('button').forEach((b) => b.disabled = true);
   score += 1; $('score').textContent = score; $('play-feedback').textContent = '⭐';
   $('play-celebration').classList.add('active');
-  talkLine('🧒', reply.english, reply.german, true);
+  talkLine('🧒', reply.emoji, reply.german, true);
   sayThen(reply.english, 1400, () => { $('play-celebration').classList.remove('active'); talkNext(game); });
 }
 function talkNext(game) {
