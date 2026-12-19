@@ -158,6 +158,23 @@
             </svg>
             <span class="tile-label">Match It! <span class="skills" title="Listening and Speaking" aria-label="Listening and Speaking"><span class="skill hear">👂</span><span class="skill talk">💬</span></span></span>
           </button>
+          <button class="menu-choice" type="button" data-open="pet" aria-label="Play My Pet">
+            <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
+              <rect width="160" height="120" fill="#fff0d6"/>
+              <rect y="92" width="160" height="28" fill="#f3d9b5"/>
+              <circle cx="46" cy="50" r="10" fill="#ffb86b"/><circle cx="114" cy="50" r="10" fill="#ffb86b"/>
+              <ellipse cx="80" cy="76" rx="40" ry="36" fill="#ffb86b"/>
+              <ellipse cx="80" cy="88" rx="24" ry="19" fill="#ffe2b8"/>
+              <circle cx="66" cy="70" r="5" fill="#263238"/><circle cx="94" cy="70" r="5" fill="#263238"/>
+              <circle cx="64.5" cy="68.5" r="1.8" fill="#fff"/><circle cx="92.5" cy="68.5" r="1.8" fill="#fff"/>
+              <circle cx="54" cy="80" r="5" fill="#f4a0a0" opacity=".6"/><circle cx="106" cy="80" r="5" fill="#f4a0a0" opacity=".6"/>
+              <path d="M71 82 Q80 92 89 82" fill="none" stroke="#a04a3a" stroke-width="3" stroke-linecap="round"/>
+              <text x="132" y="34" font-size="24" text-anchor="middle">🍎</text>
+              <text x="26" y="34" font-size="22" text-anchor="middle">❤️</text>
+              <text x="132" y="108" font-size="20" text-anchor="middle">🥤</text>
+            </svg>
+            <span class="tile-label">My Pet <span class="skills" title="Listening" aria-label="Listening"><span class="skill hear">👂</span></span></span>
+          </button>
           <button class="menu-choice" type="button" data-open="colors" aria-label="Play Sudoku">
             <svg class="scene" viewBox="0 0 160 120" aria-hidden="true">
               <rect width="160" height="120" fill="#eef4ff"/>
@@ -552,6 +569,41 @@
         <p id="play-feedback" class="feedback" role="status" aria-hidden="true"></p>
       </section>
 
+      <!-- Mein Tier: Tamagotchi ganz ohne Schrift. Das Tier sagt (englisch) und zeigt per Symbol, was es braucht. app.js fuellt Meter und Knoepfe. -->
+      <section id="pet-card" class="game-card pet-card hidden" aria-live="polite">
+        <div class="hunt-head">
+          <button id="pet-back-button" class="back" type="button" aria-label="Back to all games">←</button>
+          <div id="pet-hearts" class="pet-hearts" role="img" aria-label="How happy the pet is"></div>
+        </div>
+        <div id="pet-celebration" class="celebration" aria-hidden="true"></div>
+        <div id="pet-stage" class="pet-stage">
+          <div id="pet-bubble" class="pet-bubble" aria-hidden="true"></div>
+          <button id="pet-body" class="pet-body" type="button" aria-label="Your pet, tap to say hello">
+            <svg id="pet-svg" class="pet-svg" viewBox="0 0 200 200" data-mood="smile" aria-hidden="true">
+              <ellipse cx="100" cy="186" rx="56" ry="8" fill="rgba(80,50,25,.15)"/>
+              <circle cx="56" cy="52" r="21" fill="#ffb86b"/><circle cx="144" cy="52" r="21" fill="#ffb86b"/>
+              <circle cx="56" cy="54" r="10" fill="#f9a3a3"/><circle cx="144" cy="54" r="10" fill="#f9a3a3"/>
+              <ellipse cx="30" cy="126" rx="12" ry="20" fill="#f59a3a" transform="rotate(18 30 126)"/>
+              <ellipse cx="170" cy="126" rx="12" ry="20" fill="#f59a3a" transform="rotate(-18 170 126)"/>
+              <ellipse cx="70" cy="178" rx="19" ry="10" fill="#f59a3a"/><ellipse cx="130" cy="178" rx="19" ry="10" fill="#f59a3a"/>
+              <ellipse cx="100" cy="112" rx="72" ry="68" fill="#ffb86b"/>
+              <ellipse cx="100" cy="134" rx="44" ry="36" fill="#ffe2b8"/>
+              <circle cx="60" cy="116" r="9" fill="#f4a0a0" opacity=".6"/><circle cx="140" cy="116" r="9" fill="#f4a0a0" opacity=".6"/>
+              <g class="e e-open"><circle cx="76" cy="98" r="10" fill="#263238"/><circle cx="124" cy="98" r="10" fill="#263238"/><circle cx="73" cy="95" r="3.4" fill="#fff"/><circle cx="121" cy="95" r="3.4" fill="#fff"/></g>
+              <g class="e e-happy" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round"><path d="M65 102 Q76 88 87 102"/><path d="M113 102 Q124 88 135 102"/></g>
+              <g class="e e-sleep" fill="none" stroke="#263238" stroke-width="4.5" stroke-linecap="round"><path d="M65 98 Q76 108 87 98"/><path d="M113 98 Q124 108 135 98"/></g>
+              <g class="brows" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round"><path d="M64 80 L86 86"/><path d="M136 80 L114 86"/></g>
+              <path class="m m-smile" d="M84 122 Q100 138 116 122" fill="none" stroke="#a04a3a" stroke-width="4" stroke-linecap="round"/>
+              <path class="m m-happy" d="M80 118 Q100 154 120 118 Z" fill="#a04a3a" stroke="#a04a3a" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse class="m m-open" cx="100" cy="128" rx="13" ry="11" fill="#a04a3a"/>
+              <path class="m m-sad" d="M86 132 Q100 118 114 132" fill="none" stroke="#a04a3a" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div id="pet-fx" class="pet-fx" aria-hidden="true"></div>
+        </div>
+        <div id="pet-actions" class="pet-actions"></div>
+      </section>
+
       <!-- Sudoku: Farben-Sudoku 4x4. Erst die Schwierigkeit waehlen; die Mini-Gitter fuellt app.js. -->
       <section id="colors-level-card" class="menu-card hidden" aria-label="Choose how hard">
         <button id="colors-level-back-button" class="back" type="button" aria-label="Back to all games">←</button>
@@ -606,6 +658,6 @@
 
       <footer>Mit Liebe lernen · Sprich die Wörter ruhig laut nach!</footer>
     </main>
-    <script src="app.js?v=65"></script>
+    <script src="app.js?v=66"></script>
   </body>
 </html>
