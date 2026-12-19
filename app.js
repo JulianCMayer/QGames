@@ -2247,126 +2247,78 @@ $('stats-theme').addEventListener('change', (event) => { statsTheme = event.targ
 $('stats-reset').addEventListener('click', resetStats);
 document.querySelectorAll('[data-theme]').forEach((button) => button.addEventListener('click', () => chooseTheme(button.dataset.theme)));
 // ---------- Mein Tier (Tamagotchi): Spiel ganz ohne Schrift ----------
-// Das Tier sagt nur per Sprache (Englisch), was es braucht. Dann erscheinen unten drei Dinge, die das Beduerfnis stillen;
-// das Kind waehlt eines. Oben stehen die Beduerfnisbalken: voll = alles gut, leer = braucht Hilfe.
-// Das Tier kann nicht sterben: ist ihm etwas zu lange egal, wird es nur traurig und ruft weiter.
+// Das Tier sagt nur per Sprache (Englisch), was es braucht. Unten erscheinen drei Dinge, aber nur eines stillt
+// genau dieses Beduerfnis; die anderen zwei gehoeren zu anderen Beduerfnissen. Richtig: Stern, das Tier freut sich
+// und sagt gleich das naechste Beduerfnis. Falsch: es schuettelt den Kopf und das Kind darf nochmal waehlen.
 const PET_NEEDS = {
-  hungry: { icon: '🍎', ask: "I'm hungry!", done: 'Yummy!', rate: 1.5, options: [['🍎', 'An apple'], ['🍌', 'A banana'], ['🍞', 'Bread']] },
-  thirsty: { icon: '🥤', ask: "I'm thirsty!", done: 'Ahh, so good!', rate: 1.7, options: [['💧', 'Water'], ['🥛', 'Milk'], ['🧃', 'Juice']] },
-  pee: { icon: '🚽', ask: 'I need to pee!', done: 'Phew!', rate: 0.5, options: [['🚽', 'The toilet'], ['🪣', 'The potty'], ['🚻', 'The bathroom']] },
-  play: { icon: '⚽', ask: 'I want to play!', done: 'Yay, so fun!', rate: 1.3, options: [['⚽', 'A ball'], ['🪁', 'A kite'], ['🧩', 'A puzzle']] },
-  cuddle: { icon: '🤗', ask: 'I want a cuddle!', done: 'I love you!', rate: 1.1, options: [['🤗', 'A hug'], ['🧸', 'A teddy'], ['😘', 'A kiss']] },
-  sleepy: { icon: '🛏️', ask: "I'm sleepy!", done: 'Good night!', rate: 0.9, options: [['🛏️', 'The bed'], ['🛋️', 'The sofa'], ['🌙', 'Sleep tight']] },
-  dirty: { icon: '🛁', ask: "I'm dirty!", done: 'Squeaky clean!', rate: 0.8, options: [['🛁', 'A bath'], ['🚿', 'A shower'], ['🧼', 'Soap']] },
+  hungry: { ask: "I'm hungry!", item: ['🍎', 'An apple'], done: 'Yummy!' },
+  thirsty: { ask: "I'm thirsty!", item: ['🥤', 'A drink'], done: 'Ahh, so good!' },
+  pee: { ask: 'I need to pee!', item: ['🚽', 'The toilet'], done: 'Phew!' },
+  play: { ask: 'I want to play!', item: ['⚽', 'A ball'], done: 'Yay, so fun!' },
+  cuddle: { ask: 'I want a cuddle!', item: ['🤗', 'A hug'], done: 'I love you!' },
+  sleepy: { ask: "I'm sleepy!", item: ['🛏️', 'The bed'], done: 'Good night!' },
+  dirty: { ask: "I'm dirty!", item: ['🛁', 'A bath'], done: 'Squeaky clean!' },
 };
-const PET_CALL_BELOW = 40; // darunter ruft das Tier
-const PET_REPEAT_MS = 25000; // so lange wartet es, bis es nochmal ruft
-const pet = { levels: {}, call: null, busy: false, timer: null, calledAt: 0, timeouts: [] };
-const petClamp = (n) => Math.max(0, Math.min(100, n));
-function petLater(fn, ms) { pet.timeouts.push(setTimeout(fn, ms)); }
+const PET_REPEAT_MS = 20000; // so lange wartet das Tier, bis es sein Beduerfnis nochmal sagt
+const pet = { call: null, last: null, busy: false, timers: [], interval: null };
+function petLater(fn, ms) { pet.timers.push(setTimeout(fn, ms)); }
 function petMood(mood) { $('pet-svg').dataset.mood = mood; }
-function petAverage() { const v = Object.values(pet.levels); return v.reduce((a, b) => a + b, 0) / v.length; }
-function petRestMood() { petMood(pet.call || petAverage() < 35 ? 'sad' : 'smile'); }
 function petFx(emoji, className, x) {
   const el = document.createElement('span'); el.className = `pet-fx-item ${className}`; el.textContent = emoji;
   if (x !== undefined) el.style.left = `${x}%`;
   $('pet-fx').append(el); setTimeout(() => el.remove(), 3000);
 }
-function petRenderMeters() {
-  Object.keys(PET_NEEDS).forEach((key) => {
-    const item = document.querySelector(`[data-pet="${key}"]`); const level = pet.levels[key];
-    item.querySelector('i').style.width = `${level}%`;
-    item.classList.toggle('low', level < PET_CALL_BELOW); item.classList.toggle('mid', level >= PET_CALL_BELOW && level < 65);
-  });
-  const avg = petAverage(); const full = avg >= 75 ? 3 : avg >= 55 ? 2 : avg >= 35 ? 1 : 0;
-  $('pet-hearts').textContent = '❤️'.repeat(full) + '🤍'.repeat(3 - full);
-}
-// Drei Auswahlknoepfe fuer das, was das Tier gerade will (null = keine zeigen).
-function petShowChoices(key) {
+const petShuffle = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+// Naechstes Beduerfnis (nie zweimal hintereinander): das Tier sagt es, drei Dinge erscheinen.
+function petNext() {
+  const keys = Object.keys(PET_NEEDS).filter((key) => key !== pet.last);
+  const key = keys[Math.floor(Math.random() * keys.length)];
+  pet.call = key; pet.last = key; pet.busy = false;
+  const wrong = petShuffle(Object.keys(PET_NEEDS).filter((k) => k !== key)).slice(0, 2);
   const box = $('pet-choices'); box.textContent = '';
-  if (!key) return;
-  PET_NEEDS[key].options.forEach(([icon, name]) => {
+  petShuffle([key, ...wrong]).forEach((k) => {
+    const [icon, name] = PET_NEEDS[k].item;
     const button = document.createElement('button'); button.type = 'button'; button.className = 'pet-choice'; button.textContent = icon;
-    button.setAttribute('aria-label', name); button.addEventListener('click', () => petAct(key, icon, name)); box.append(button);
+    button.setAttribute('aria-label', name); button.addEventListener('click', () => petChoose(key, k)); box.append(button);
   });
+  petMood('sad'); say(PET_NEEDS[key].ask); pet.askedAt = Date.now();
 }
-// Das Tier ruft: Symbol in der Sprechblase, der passende Knopf wackelt, und es sagt den Satz.
-function petCallOut(key) {
-  pet.call = key; pet.calledAt = Date.now(); petShowChoices(key); petRenderMeters();
-  if (!pet.busy) { petRestMood(); say(PET_NEEDS[key].ask); }
-}
-function petTick() {
-  if (pet.busy) return;
-  Object.keys(PET_NEEDS).forEach((key) => { pet.levels[key] = petClamp(pet.levels[key] - PET_NEEDS[key].rate); });
-  const neediest = Object.keys(PET_NEEDS).sort((a, b) => pet.levels[a] - pet.levels[b])[0];
-  if (pet.levels[neediest] < PET_CALL_BELOW) {
-    if (!pet.call) petCallOut(neediest);
-    else if (Date.now() - pet.calledAt > PET_REPEAT_MS) petCallOut(pet.call);
-  }
-  petRenderMeters(); petRestMood();
-}
-function petStart() {
-  petStop();
-  const keys = Object.keys(PET_NEEDS);
-  keys.forEach((key) => { pet.levels[key] = 70 + Math.floor(Math.random() * 30); });
-  pet.levels[keys[Math.floor(Math.random() * keys.length)]] = 36; // gleich am Anfang ruft das Tier einmal
-  pet.call = null; pet.busy = false; $('pet-stage').className = 'pet-stage'; $('pet-fx').textContent = '';
-  petShowChoices(null); petRenderMeters(); petMood('happy');
-  petLater(() => { petRestMood(); petTick(); }, 1200);
-  pet.timer = setInterval(petTick, 1000);
-}
-function petStop() {
-  clearInterval(pet.timer); pet.timer = null; pet.timeouts.forEach(clearTimeout); pet.timeouts = [];
-  pet.busy = false;
-}
-// Nach einer Handlung: Werte anpassen, die Folgen zeigen (Trinken fuellt die Blase, Spielen macht schmutzig und muede).
-function petApply(key) {
-  const L = pet.levels; const add = (k, n) => { L[k] = petClamp(L[k] + n); };
-  if (key === 'hungry') { add('hungry', 70); add('thirsty', -8); add('dirty', -8); }
-  if (key === 'thirsty') { add('thirsty', 70); add('pee', -22); }
-  if (key === 'pee') L.pee = 100;
-  if (key === 'play') { add('play', 70); add('hungry', -10); add('thirsty', -10); add('sleepy', -10); add('dirty', -12); }
-  if (key === 'cuddle') add('cuddle', 70);
-  if (key === 'sleepy') { L.sleepy = 100; add('hungry', -10); }
-  if (key === 'dirty') L.dirty = 100;
-}
-function petAct(key, icon, name) {
+function petChoose(key, chosen) {
   if (pet.busy || pet.call !== key) return;
-  const stage = $('pet-stage'); const need = PET_NEEDS[key];
-  pet.busy = true; pet.call = null; petShowChoices(null); petApply(key);
+  const stage = $('pet-stage'); pet.busy = true;
+  if (chosen !== key) { // falsch: Kopf schuetteln, Kind darf nochmal waehlen
+    stage.classList.add('shake'); say('No, thank you!');
+    petLater(() => { stage.classList.remove('shake'); pet.busy = false; say(PET_NEEDS[key].ask); pet.askedAt = Date.now(); }, 1800);
+    return;
+  }
+  const [icon, name] = PET_NEEDS[key].item; pet.call = null; $('pet-choices').textContent = '';
   let length = 2200;
-  if (key === 'hungry') { petMood('eat'); stage.classList.add('chew'); petFx(icon, 'to-mouth'); petFx(icon, 'to-mouth late'); }
-  if (key === 'thirsty') { petMood('eat'); stage.classList.add('chew'); petFx(icon, 'to-mouth'); petFx(icon, 'to-mouth late'); }
+  if (key === 'hungry' || key === 'thirsty') { petMood('eat'); stage.classList.add('chew'); petFx(icon, 'to-mouth'); petFx(icon, 'to-mouth late'); }
   if (key === 'pee') { petMood('smile'); stage.classList.add('hide'); petFx(icon, 'toilet'); length = 2600; }
   if (key === 'play') { petMood('happy'); stage.classList.add('jump'); petFx(icon, 'ball'); length = 2600; }
   if (key === 'cuddle') { petMood('happy'); stage.classList.add('hug'); petFx(icon, 'rise', 50); for (let i = 0; i < 4; i += 1) petFx('❤️', 'rise', 20 + i * 18); }
   if (key === 'sleepy') { petMood('sleep'); stage.classList.add('night'); petFx('💤', 'rise', 60); petFx('💤', 'rise late', 40); length = 3400; }
   if (key === 'dirty') { petMood('happy'); stage.classList.add('wash'); petFx(icon, 'rise', 50); for (let i = 0; i < 6; i += 1) petFx('🫧', 'rise', 15 + i * 13); length = 2600; }
-  petRenderMeters();
-  petLater(() => { say(`${name}! ${need.done}`); if (key !== 'sleepy') petMood('happy'); }, 500);
-  petLater(() => {
-    ['chew', 'hide', 'jump', 'hug', 'night', 'wash'].forEach((c) => stage.classList.remove(c));
-    pet.busy = false; petMood('happy');
-    score += 1; $('score').textContent = score; $('pet-celebration').classList.add('active'); petLater(() => $('pet-celebration').classList.remove('active'), 900);
-    petLater(petRestMood, 900);
-  }, length);
+  petLater(() => { say(`${name}! ${PET_NEEDS[key].done}`); if (key !== 'sleepy') petMood('happy'); }, 500);
+  score += 1; $('score').textContent = score; $('pet-celebration').classList.add('active');
+  petLater(() => $('pet-celebration').classList.remove('active'), 1200);
+  petLater(() => { ['chew', 'hide', 'jump', 'hug', 'night', 'wash'].forEach((c) => stage.classList.remove(c)); petNext(); }, length + 400);
+}
+function petStart() {
+  petStop(); pet.last = null; $('pet-stage').className = 'pet-stage'; $('pet-fx').textContent = ''; $('pet-choices').textContent = '';
+  petMood('happy'); pet.busy = true;
+  petLater(petNext, 900);
+  pet.interval = setInterval(() => { if (!pet.busy && pet.call && Date.now() - pet.askedAt > PET_REPEAT_MS) { say(PET_NEEDS[pet.call].ask); pet.askedAt = Date.now(); } }, 2000);
+}
+function petStop() {
+  clearInterval(pet.interval); pet.interval = null; pet.timers.forEach(clearTimeout); pet.timers = []; pet.busy = false; pet.call = null;
 }
 function startPet() { showCard('pet-card'); petStart(); }
-(function buildPetMeters() {
-  const row = $('pet-meters');
-  Object.keys(PET_NEEDS).forEach((key) => {
-    const item = document.createElement('span'); item.className = 'pet-meter-item'; item.dataset.pet = key;
-    item.innerHTML = `<span class="pet-icon">${PET_NEEDS[key].icon}</span><span class="pet-meter"><i></i></span>`; row.append(item);
-  });
-})();
 document.querySelector('[data-open="pet"]').addEventListener('click', startPet);
 $('pet-back-button').addEventListener('click', showHome);
-// Aufs Tier tippen: es wiederholt, was es braucht, oder kichert.
-$('pet-body').addEventListener('click', () => {
-  if (pet.busy) return;
-  if (pet.call) { say(PET_NEEDS[pet.call].ask); return; }
-  petMood('happy'); petFx('❤️', 'rise', 50); say('Hehe!'); petLater(petRestMood, 1200);
-});
+// Aufs Tier tippen: es wiederholt, was es braucht.
+$('pet-body').addEventListener('click', () => { if (!pet.busy && pet.call) { say(PET_NEEDS[pet.call].ask); pet.askedAt = Date.now(); } });
+
 showHome();
 // Beim Laden steht schon die Startseite da: gleich ausgrauen, was noch nicht geht.
 markPlayable();
