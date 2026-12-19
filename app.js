@@ -218,7 +218,53 @@ const sentenceTopics = {
     ],
   },
 };
-const allSentences = Object.values(sentenceTopics).flatMap((t) => t.words);
+// ---------------------------------------------------------------------------
+// Let's Talk!: eine ganze kleine Unterhaltung. Eine Figur sagt einen kurzen Satz, das Kind hoert zu und
+// waehlt aus drei Antworten die, die passt. Die Antwort wird vorgelesen, und die Unterhaltung waechst als
+// Sprechblasen-Verlauf auf dem Bildschirm. Jede Runde ist ein Gespraech mit fuenf bis sechs Saetzen.
+// Pro Zug: exchange(Satz der Figur, Uebersetzung, richtige Antwort, falsche Antwort, falsche Antwort).
+// Jede Antwort ist [Englisch, Deutsch, Emoji]. Falsche Antworten passen bewusst gar nicht, damit es nur eine richtige gibt.
+// Die Saetze stehen nicht in `themes` und nicht in `sentenceTopics`, damit andere Spiele sie nicht als Woerter benutzen.
+const talkReply = ([english, german, emoji], right) => ({ english, german, emoji, right });
+const exchange = (say, german, right, ...wrong) => ({ say, german, replies: [talkReply(right, true), ...wrong.map((reply) => talkReply(reply, false))] });
+const talkScenes = [
+  {
+    key: 'friend', title: 'New Friend', who: '👧',
+    turns: [
+      exchange('Hello!', 'Hallo!', ['Hello!', 'Hallo!', '👋'], ['Goodbye!', 'Auf Wiedersehen!', '🚪'], ['Thank you!', 'Danke!', '🙏']),
+      exchange("What's your name?", 'Wie heißt du?', ['My name is Sam.', 'Ich heiße Sam.', '🏷️'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️'], ['Strawberry, please.', 'Erdbeere, bitte.', '🍓']),
+      exchange('How are you?', 'Wie geht es dir?', ["I'm fine, thank you!", 'Mir geht es gut, danke!', '😊'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️'], ['Bye! See you!', 'Tschüss! Bis bald!', '👋']),
+      exchange('Do you want to play?', 'Willst du spielen?', ['Yes, please!', 'Ja, gerne!', '🙌'], ["I'm sorry.", 'Entschuldigung.', '😢'], ['Good night!', 'Gute Nacht!', '🌙']),
+      exchange("Let's play catch!", 'Lass uns Fangen spielen!', ["OK! Let's go!", 'OK! Los geht’s!', '🏃'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️'], ['Good night!', 'Gute Nacht!', '🌙']),
+      exchange('I have to go now. Bye!', 'Ich muss jetzt gehen. Tschüss!', ['Bye! See you!', 'Tschüss! Bis bald!', '👋'], ["What's your name?", 'Wie heißt du?', '🏷️'], ['Yes, please!', 'Ja, gerne!', '🙌']),
+    ],
+  },
+  {
+    key: 'icecream', title: 'Ice Cream Shop', who: '🧑‍🍳',
+    turns: [
+      exchange('Hello! What do you want?', 'Hallo! Was möchtest du?', ['Ice cream, please.', 'Ein Eis, bitte.', '🍦'], ["I'm sorry.", 'Entschuldigung.', '😢'], ['Good night!', 'Gute Nacht!', '🌙']),
+      exchange('Chocolate or strawberry?', 'Schokolade oder Erdbeere?', ['Strawberry, please.', 'Erdbeere, bitte.', '🍓'], ['Yes, please!', 'Ja, gerne!', '🙌'], ['Hello!', 'Hallo!', '👋']),
+      exchange('A cone or a cup?', 'In der Waffel oder im Becher?', ['A cone, please.', 'In der Waffel, bitte.', '🍦'], ["I'm five.", 'Ich bin fünf.', '🖐️'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️']),
+      exchange('Here you go!', 'Bitte sehr!', ['Thank you!', 'Danke!', '🙏'], ['Hello!', 'Hallo!', '👋'], ["I'm sorry.", 'Entschuldigung.', '😢']),
+      exchange('Enjoy your ice cream!', 'Lass es dir schmecken!', ['Thank you! Bye!', 'Danke! Tschüss!', '👋'], ["What's your name?", 'Wie heißt du?', '🏷️'], ["Let's play catch!", 'Lass uns Fangen spielen!', '🏃']),
+    ],
+  },
+  {
+    key: 'hide', title: 'Playing Together', who: '🧒',
+    turns: [
+      exchange('Can I play too?', 'Darf ich mitmachen?', ['Yes! Come with me!', 'Ja! Komm mit!', '🙌'], ['Good night!', 'Gute Nacht!', '🌙'], ['Strawberry, please.', 'Erdbeere, bitte.', '🍓']),
+      exchange('What are we playing?', 'Was spielen wir?', ["Let's play hide and seek!", 'Lass uns Verstecken spielen!', '🙈'], ['My name is Sam.', 'Ich heiße Sam.', '🏷️'], ['A cone, please.', 'In der Waffel, bitte.', '🍦']),
+      exchange('You hide. I count. 1, 2, 3…', 'Du versteckst dich. Ich zähle. 1, 2, 3…', ['OK! Wait for me!', 'OK! Warte auf mich!', '🌳'], ['Hello!', 'Hallo!', '👋'], ["I'm hungry.", 'Ich habe Hunger.', '🍽️']),
+      exchange('Found you! Ouch! I fell down!', 'Gefunden! Aua! Ich bin hingefallen!', ['Are you OK?', 'Ist alles gut?', '🤕'], ['I like that!', 'Das mag ich!', '😍'], ['Good night!', 'Gute Nacht!', '🌙']),
+      exchange("Yes, I'm OK. Thank you!", 'Ja, alles gut. Danke!', ["You're welcome!", 'Gern geschehen!', '🤗'], ['Hello!', 'Hallo!', '👋'], ['Ice cream, please.', 'Ein Eis, bitte.', '🍦']),
+      exchange('It is late. Bye!', 'Es ist spät. Tschüss!', ['Bye! See you!', 'Tschüss! Bis bald!', '👋'], ["What's your name?", 'Wie heißt du?', '🏷️'], ['Yes, please!', 'Ja, gerne!', '🙌']),
+    ],
+  },
+];
+// Die richtigen Antworten, damit die Statistik sie zeigen kann (ohne doppelte).
+const talkReplies = [...new Map(talkScenes.flatMap((scene) => scene.turns.map((turn) => turn.replies[0])).map((reply) => [reply.english, reply])).values()];
+const talkTopics = { talk: { words: talkReplies } };
+const allSentences = [...Object.values(sentenceTopics).flatMap((topic) => topic.words), ...talkReplies];
 // Bilder fuer die Saetze: ein farbiges Kaertchen mit Emoji-Figuren, Sprechblasen und Pfeilen.
 // Jedes Bild erzaehlt eine kleine Geschichte, damit das Kind den Satz auch ohne Lesen erkennt.
 const sPic = (bg, body) => `<svg class="sentence-pic" viewBox="0 0 100 100" width="1em" height="1em" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="16" fill="${bg}"/>${body}</svg>`;
@@ -361,11 +407,12 @@ const PLAY_MIN_WORDS = 3;
 function openGame(game, tile) {
   if (game === 'words') { showMenu(); return; }
   if (game === 'sentences') { chooseSentences('sentences'); return; }
+  if (game === 'talk') { startTalk(); return; }
   if (startPlay(game) === false) notLearnedYet(tile);
 }
 // Startseite: Spiele ausgrauen, fuer die noch nicht genug gelernte Woerter da sind. First Words geht immer.
 function playable(game) {
-  if (game === 'words' || game === 'sentences' || game === 'colors') return true;
+  if (game === 'words' || game === 'sentences' || game === 'talk' || game === 'colors') return true;
   if (game === 'hunt') return Object.keys(scenes).some((key) => sceneKnown(key) > 0);
   const pool = knownWords(uniqueWords);
   if (game === 'match') return matchSetup(pool).deck.length >= PLAY_MIN_WORDS;
@@ -588,14 +635,14 @@ function showStats() {
   const select = $('stats-theme');
   if (!select.options.length) {
     select.append(new Option('All topics', 'all'), ...Object.keys(themes).map((key) => new Option(themeName(key), key)),
-      new Option('First Sentences', 'sentences'));
+      new Option('First Sentences', 'sentences'), new Option("Let's Talk!", 'talk'));
   }
   select.value = statsTheme;
   showCard('stats-card');
   renderStats();
 }
 const statsHelp = {
-  hear: 'Results from First Words and First Sentences. Listening: find the picture for the word you hear (level 1). Each word counts its last 10 tries.',
+  hear: 'Results from First Words, First Sentences and Let\'s Talk!. Listening: find the picture for the word you hear (level 1), or the right answer in a conversation. Each word counts its last 10 tries.',
   speak: 'Results from First Words and First Sentences. Speaking: say the word or sentence (level 2). Each word counts its last 10 tries.',
   memory: `A word counts as learned on a day when your child gets it right in First Words. Short-term: learned today or yesterday. Long-term: right on the first try on ${LONG_TERM_DAYS} different days, it stays for good. The dots show these days. Find It!, Bubbles, What's Missing? and Pack It! only use short-term and long-term words.`,
 };
@@ -609,7 +656,7 @@ function renderStats() {
   $('stats-help').textContent = statsHelp[statsSkill];
   $('stats-legend').classList.toggle('hidden', statsSkill === 'memory');
   // Woerter, die in mehreren Themen vorkommen, nur einmal zeigen.
-  const pool = statsTheme === 'all' ? [...allWords, ...allSentences] : (themes[statsTheme] || sentenceTopics[statsTheme]).words;
+  const pool = statsTheme === 'all' ? [...allWords, ...allSentences] : (themes[statsTheme] || sentenceTopics[statsTheme] || talkTopics[statsTheme]).words;
   if (statsSkill === 'memory') { renderMemory(pool); return; }
   const data = loadStats()[statsSkill];
   const seen = new Set(), list = [];
@@ -1835,6 +1882,88 @@ function matchMissed(game) {
   listenAfter(say(game.misses === 1 ? `Try again! What goes with the ${game.anchors[game.round].english}?` : `Listen: ${game.word.english}. What goes with the ${game.anchors[game.round].english}?`));
 }
 
+// Let's Talk!: Die Figur spricht, das Kind waehlt die passende Antwort. Dieselbe Karte wie Bubbles & Co.
+// (play-card). Der Verlauf aller Sprechblasen bleibt stehen, so entsteht Satz fuer Satz ein ganzes Gespraech.
+// Nach drei falschen Antworten zeigt das Spiel die richtige (ohne Stern). Die Reihenfolge der Gespraeche wechselt reihum.
+const TALK_KEY = 'qsgame-talk-next';
+function talkLine(who, text, german, you) {
+  const line = document.createElement('div'); line.className = `talk-line${you ? ' you' : ''}`;
+  const face = document.createElement('span'); face.className = 'talk-who'; face.textContent = who; face.setAttribute('aria-hidden', 'true');
+  const bubble = document.createElement('div'); bubble.className = 'talk-bubble';
+  const main = document.createElement('b'); main.textContent = text;
+  const small = document.createElement('small'); small.textContent = german;
+  bubble.append(main, small); line.append(face, bubble);
+  const log = $('talk-log'); log.append(line); log.scrollTop = log.scrollHeight;
+  return line;
+}
+function startTalk() {
+  mode = 'talk';
+  let index = 0;
+  try { index = (Number(localStorage.getItem(TALK_KEY)) || 0) % talkScenes.length; localStorage.setItem(TALK_KEY, String((index + 1) % talkScenes.length)); } catch (error) { /* egal */ }
+  const scene = talkScenes[index];
+  play = { game: 'talk', scene, round: 0, misses: 0, busy: true, turn: null };
+  score = 0; $('score').textContent = score;
+  $('play-title').textContent = scene.title;
+  $('play-card').dataset.game = 'talk';
+  showCard('play-card');
+  $('play-speak').classList.add('hidden');
+  const log = document.createElement('div'); log.id = 'talk-log'; log.className = 'talk-log'; log.setAttribute('role', 'log');
+  const choices = document.createElement('div'); choices.id = 'talk-choices'; choices.className = 'answers talk-choices';
+  $('play-stage').replaceChildren(log, choices);
+  talkTurn(play);
+}
+function talkTurn(game) {
+  const turn = game.scene.turns[game.round];
+  game.turn = turn; game.misses = 0; game.busy = true;
+  $('play-feedback').textContent = '';
+  $('play-progress').style.width = `${((game.round + 1) / game.scene.turns.length) * 100}%`;
+  talkLine(game.scene.who, turn.say, turn.german, false);
+  $('talk-choices').replaceChildren();
+  // Die Antworten erscheinen erst, wenn die Figur ausgesprochen hat.
+  Promise.race([say(turn.say), wait(6000)]).then(() => {
+    if (!playing(game) || game.turn !== turn) return;
+    $('talk-choices').replaceChildren(...shuffle(turn.replies).map((reply) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'answer talk-option';
+      const pic = document.createElement('span'); pic.className = 'pic'; pic.textContent = reply.emoji;
+      const label = document.createElement('small'); label.textContent = reply.german;
+      b.append(pic, label); b.setAttribute('aria-label', reply.german);
+      b.addEventListener('click', () => talkChoose(game, reply, b));
+      return b;
+    }));
+    game.busy = false;
+  });
+}
+function talkChoose(game, reply, button) {
+  if (game.busy) return;
+  const turn = game.turn;
+  if (!reply.right) {
+    game.misses += 1; $('play-feedback').textContent = '👂'; wiggle(button);
+    if (game.misses >= PLAY_MAX_MISSES) {
+      game.busy = true; record('hear', turn.replies[0], 'n');
+      const right = [...$('talk-choices').children].find((b) => b.getAttribute('aria-label') === turn.replies[0].german);
+      if (right) right.classList.add('correct');
+      $('talk-choices').querySelectorAll('button').forEach((b) => b.disabled = true);
+      talkLine('🧒', turn.replies[0].english, turn.replies[0].german, true);
+      sayThen(`Listen. ${turn.replies[0].english}`, 1800, () => talkNext(game));
+      return;
+    }
+    say(`${reply.english} Hmm? ${turn.say}`);
+    return;
+  }
+  game.busy = true; record('hear', reply, game.misses ? 'h' : 'g');
+  button.classList.add('correct');
+  $('talk-choices').querySelectorAll('button').forEach((b) => b.disabled = true);
+  score += 1; $('score').textContent = score; $('play-feedback').textContent = '⭐';
+  $('play-celebration').classList.add('active');
+  talkLine('🧒', reply.english, reply.german, true);
+  sayThen(reply.english, 1400, () => { $('play-celebration').classList.remove('active'); talkNext(game); });
+}
+function talkNext(game) {
+  if (!playing(game)) return;
+  game.round += 1;
+  if (game.round === game.scene.turns.length) finish('Well done! What a nice talk!'); else talkTurn(game);
+}
+
 // Pack It!: Drei Bilder liegen oben, unten stehen ein bis drei Behaelter. Das Kind zieht das gesuchte Bild
 // in den genannten Behaelter ("Put the apple in the cart!"). Behaelter sind gelernte Woerter aus PACK_CONTAINERS;
 // kennt das Kind mehrere, stehen bis zu drei da, damit es auch beim Behaelter genau hinhoeren muss. Ohne
@@ -2075,17 +2204,18 @@ const playGames = { bubbles: { round: bubbleRound }, missing: { round: missingRo
 function repeatPlay() {
   if (!play || play.busy) return;
   const word = play.word;
-  if (play.game === 'bubbles') say(`Pop the ${word.english}!`);
+  if (play.game === 'talk') say(play.turn.say);
+  else if (play.game === 'bubbles') say(`Pop the ${word.english}!`);
   else if (play.game === 'pack') say(packSay(play));
   else if (play.game === 'match') { const ask = matchSay(play); if (canListen) listenAfter(ask); }
   else if (canListen) listenAfter(say('What is missing?')); else say('What is missing?');
 }
 $('listen-button').addEventListener('click', () => { if (level === 1) say(findText(deck[round], false)); else if (!locked) listenAfter(say(sayText(deck[round]))); });
 $('speak-button').addEventListener('click', listenForWord);
-$('again-button').addEventListener('click', () => { if (mode === 'colors') startColors(); else if (mode === 'hunt') { if (startHunt() === false && showScenes() === false) showHome(); } else if (mode === 'words' || mode === 'sentences') start(mode); else if (startPlay(mode) === false) showHome(); });
+$('again-button').addEventListener('click', () => { if (mode === 'colors') startColors(); else if (mode === 'hunt') { if (startHunt() === false && showScenes() === false) showHome(); } else if (mode === 'words' || mode === 'sentences') start(mode); else if (mode === 'talk') startTalk(); else if (startPlay(mode) === false) showHome(); });
 $('menu-button').addEventListener('click', () => { if (mode === 'colors') showColorLevels(); else if (mode === 'words' || mode === 'sentences') showTopics(); else if (mode !== 'hunt' || showScenes() === false) showHome(); });
 $('back-button').addEventListener('click', showHome);
-['words', 'sentences', 'bubbles', 'missing', 'pack', 'match'].forEach((game) => document.querySelector(`[data-open="${game}"]`).addEventListener('click', (event) => openGame(game, event.currentTarget)));
+['words', 'sentences', 'talk', 'bubbles', 'missing', 'pack', 'match'].forEach((game) => document.querySelector(`[data-open="${game}"]`).addEventListener('click', (event) => openGame(game, event.currentTarget)));
 $('play-back-button').addEventListener('click', showHome);
 $('narrator').addEventListener('click', () => { if (!window.claudeVoiceActive) { nextVoice(); showBrowserVoice(); } say('Hello! I will read to you.'); });
 // iPad und iPhone spielen Sprache erst ab, wenn beim ersten Tippen schon einmal etwas gesprochen wurde.
